@@ -1,0 +1,41 @@
+name: Prep Hub installer
+
+on:
+  push:
+    paths: ["prephub/**", ".github/workflows/prephub.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: prephub
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the installer
+        shell: bash
+        working-directory: prephub
+        run: |
+          npm install
+          npm version 1.1.${{ github.run_number }} --no-git-tag-version --allow-same-version
+          npx electron-builder --win nsis --publish never
+      - name: Publish the prephub release
+        shell: bash
+        working-directory: prephub/dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view prephub >/dev/null 2>&1 || gh release create prephub --title "Prep Hub for Windows" --notes "Download PrepHub-Setup.exe" --latest=false --target "$GITHUB_SHA"
+          gh release upload prephub PrepHub-Setup.exe PrepHub-Setup.exe.blockmap --clobber
+          # the update notes go last, so a PC never hears of a version before its installer is there
+          gh release upload prephub latest.yml --clobber

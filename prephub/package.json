@@ -1,0 +1,46 @@
+{
+  "name": "prep-hub-desktop",
+  "productName": "Prep Hub",
+  "version": "1.0.0",
+  "description": "Prep Hub for Windows",
+  "author": "Prep Hub",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win nsis --publish never"
+  },
+  "dependencies": {
+    "electron-updater": "^6.3.9"
+  },
+  "devDependencies": {
+    "electron": "^38.0.0",
+    "electron-builder": "^26.0.0"
+  },
+  "build": {
+    "appId": "com.froxlyn.prephub.desktop",
+    "productName": "Prep Hub",
+    "files": [
+      "main.js",
+      "offline.js",
+      "icon.png"
+    ],
+    "directories": {
+      "output": "dist"
+    },
+    "win": {
+      "icon": "icon.png",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "artifactName": "PrepHub-Setup.${ext}"
+    },
+    "publish": {
+      "provider": "generic",
+      "url": "https://github.com/elbaronzy180-cloud/blaise-downloads/releases/download/prephub/"
+    }
+  }
+}
