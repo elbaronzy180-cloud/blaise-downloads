@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>About Prep Hub</title>
+    <meta name="description" content="Turn your slides into daily lessons, active recall, flashcards and exams, with EduBot, your AI study partner. For senior high and university students.">
+    <link rel="canonical" href="https://prephub.froxlyn.com/about">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="About Prep Hub">
+    <meta property="og:description" content="Turn your slides into daily lessons, active recall, flashcards and exams, with EduBot, your AI study partner. For senior high and university students.">
+    <meta property="og:url" content="https://prephub.froxlyn.com/about">
+    <style>
+      :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #0f172a; background: #fff; font-synthesis: none; text-rendering: optimizeLegibility; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #fff; color: #0f172a; font-size: 16px; line-height: 1.7; }
+      a { color: #2563eb; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { width: min(100% - 40px, 1040px); margin: 0 auto; }
+      .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; border-bottom: 1px solid #e2e8f0; }
+      .brand { color: #0f172a; font-weight: 700; font-size: 17px; letter-spacing: -.02em; white-space: nowrap; }
+      .nav-links { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 18px; font-size: 14px; }
+      .hero { padding: 76px 0 64px; }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 { margin-bottom: 14px; font-size: clamp(2.35rem, 7vw, 4rem); line-height: 1.08; letter-spacing: -.055em; }
+      .lead { max-width: 690px; margin-bottom: 28px; color: #334155; font-size: clamp(1.08rem, 2.4vw, 1.28rem); line-height: 1.6; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 17px; border: 1px solid #2563eb; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 650; line-height: 1.25; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+      .button:hover { opacity: .86; color: #fff; text-decoration: none; }
+      .button.secondary { background: #fff; color: #2563eb; }
+      .button.secondary:hover { opacity: .82; }
+      .nav-button { min-height: 36px; padding: 7px 11px; font-size: 13px; }
+      .intro { max-width: 850px; padding: 0 0 58px; color: #334155; }
+      .features { display: grid; grid-template-columns: 1fr; gap: 18px 42px; padding: 8px 0 60px; }
+      .feature { padding-top: 18px; border-top: 1px solid #e2e8f0; }
+      .feature h2 { margin-bottom: 8px; font-size: 1.2rem; line-height: 1.35; letter-spacing: -.02em; }
+      .feature p { margin-bottom: 0; color: #475569; }
+      .screen-gallery { padding: 0 0 48px; }
+      .screen-gallery h2 { margin-bottom: 16px; font-size: 1.2rem; }
+      .screens { display: grid; grid-template-columns: 1fr; gap: 18px; }
+      .screen-card { margin: 0; padding: 8px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; box-shadow: 0 8px 24px rgba(15,23,42,.08); }
+      .screen-card img { display: block; width: 100%; height: auto; border-radius: 8px; }
+      .screen-card figcaption { padding: 8px 4px 2px; color: #475569; font-size: 14px; }
+      .catalog { padding: 10px 0 58px; }
+      .catalog > h2 { margin-bottom: 18px; font-size: 1.5rem; }
+      .info { max-width: 850px; padding: 20px 0 38px; border-top: 1px solid #e2e8f0; }
+      .info h2 { margin-bottom: 8px; font-size: 1.2rem; line-height: 1.35; }
+      .info p { margin-bottom: 24px; color: #475569; }
+
+      .gal-sub { margin: -6px 0 16px; color: #64748b; font-size: 15px; max-width: 640px; }
+      .gal-h2 { margin: 36px 0 8px !important; }
+      .rail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 18px; margin: 0 -2px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+      .shot { flex: 0 0 min(64vw, 250px); margin: 0; scroll-snap-align: start; }
+      .shot img { display: block; width: 100%; height: auto; border: 1px solid #dbe3ee; border-radius: 22px; background: #fff; box-shadow: 0 10px 30px rgba(15,23,42,.10); }
+      .shot figcaption { padding: 10px 4px 0; color: #475569; font-size: 14px; font-weight: 600; }
+      footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding: 24px 0 36px; border-top: 1px solid #e2e8f0; color: #475569; font-size: 14px; }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+      @media (min-width: 700px) {
+        .wrap { width: min(100% - 64px, 1040px); }
+        .hero { padding-top: 96px; padding-bottom: 78px; }
+        .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 54px; }
+        .screens { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+      @media (max-width: 560px) {
+        .nav { align-items: flex-start; flex-direction: column; gap: 12px; }
+        .nav-links { justify-content: flex-start; gap: 10px 16px; }
+        .hero { padding-top: 58px; }
+      }
+      @media (prefers-reduced-motion: reduce) { .button { transition: none; } }
+      .footer-links a, .legal-row a { font-size: 17px; font-weight: 650; color: #1d4ed8; text-decoration: underline; text-underline-offset: 3px; }
+      .legal-row { margin: 22px 0 0; color: #334155; font-size: 16px; }
+    
+      /* Prep Hub knot beside the name: turns a fifth of a turn, rests, repeats (seamless, the knot repeats every 72 degrees). */
+      .brand { display: inline-flex; align-items: center; gap: 10px; }
+      .knot { display: block; animation: knot 3.6s cubic-bezier(.65, 0, .35, 1) infinite; }
+      @keyframes knot { 0%, 12% { transform: rotate(0); } 72%, 100% { transform: rotate(72deg); } }
+      @media (prefers-reduced-motion: reduce) { .knot { animation: none; } }
+    </style>
+    <script>
+      try {
+        const hasCookie = document.cookie.split(";").some((item) => item.trim().startsWith("nsmq_sid="));
+        if (hasCookie) window.location.replace("/app");
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="nav">
+        <a class="brand" href="/"><img class="knot" src="/logo-knot.png" width="30" height="30" alt="">Prep Hub</a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="/">Home</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+          <a class="button secondary nav-button" href="/app">Open web app</a>
+          <a class="button nav-button" href="/sign-in">Sign in</a>
+        </nav>
+      </header>
+      <main>
+        <section class="hero">
+          <h1>Prep Hub</h1>
+          <p class="lead">Turn your slides into daily lessons, active recall, flashcards and exams, with EduBot, your AI study partner. For senior high and university students.</p>
+          <div class="actions">
+            <a class="button" href="https://play.google.com/store/apps/details?id=com.elbaronn.nsmqprephub" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
+            <a class="button secondary" href="/app">Open on the web</a>
+          </div>
+        </section>
+        <section class="screen-gallery" aria-labelledby="screen-gallery-heading">
+          <h2 id="screen-gallery-heading">Prep Hub, screen by screen</h2>
+          <p class="gal-sub">Real screens from the app. Prep Hub for university and senior high study:</p>
+          <div class="rail">
+            <figure class="shot">
+              <img src="/screens/ph-home.webp" width="720" height="1480" loading="lazy" alt="Prep Hub Home: daily challenge, day streak, accuracy and what is due today, with shortcuts to add slides, recall, Study Pulse and the timetable.">
+              <figcaption>Home</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/ph-mastery.webp" width="720" height="1480" loading="lazy" alt="Prep Hub Mastery: add lecture slides and Prep Hub turns them into daily lessons with gates.">
+              <figcaption>Mastery</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/ph-resources.webp" width="720" height="1480" loading="lazy" alt="Prep Hub Resources: courses shared by other students, searchable by title, subject or topic, sorted by trending or newest.">
+              <figcaption>Shared resources</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/ph-recall.webp" width="720" height="1480" loading="lazy" alt="Prep Hub Recall: spaced repetition, flashcards, weak spots, Study Pulse voice sessions, exam mode and Study Spaces.">
+              <figcaption>Recall</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/ph-flashcards.webp" width="720" height="1480" loading="lazy" alt="Prep Hub flashcard: tap to flip, then mark Again or Good, with a home screen widget on Android.">
+              <figcaption>Flashcards</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/ph-edubot.webp" width="720" height="1480" loading="lazy" alt="EduBot, the AI study partner in Prep Hub, answering a student's question in chat.">
+              <figcaption>EduBot</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/ph-community.webp" width="720" height="1480" loading="lazy" alt="Prep Hub Community feed with shared quizzes and slides, stories and trending slides.">
+              <figcaption>Community</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/ph-profile.webp" width="720" height="1480" loading="lazy" alt="Prep Hub Profile: edit profile, subjects, settings, terms, privacy and light, dark or system appearance.">
+              <figcaption>Profile</figcaption>
+            </figure>
+          </div>
+          <h2 class="gal-h2">NSMQ edition</h2>
+          <p class="gal-sub">Quiz practice for Ghana's National Science &amp; Maths Quiz: Speed Math Arena, Reference Library, past questions, strategy sheets and the media gallery.</p>
+          <div class="rail">
+            <figure class="shot">
+              <img src="/screens/home.webp" width="720" height="1498" loading="lazy" alt="NSMQ edition home hub with links to Speed Math Arena, Reference Library, Strategy Playbook, Past Questions, Media Gallery and Practice Review.">
+              <figcaption>NSMQ home hub</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/question-library.webp" width="720" height="1492" loading="lazy" alt="NSMQ Reference Library topic screen listing Units and Measurement study topics.">
+              <figcaption>Reference Library</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/speed-math-arena.webp" width="720" height="1500" loading="lazy" alt="NSMQ Speed Math Arena question screen showing a timed arithmetic problem and answer controls.">
+              <figcaption>Speed Math Arena</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/breakdown-challenge.webp" width="720" height="1488" loading="lazy" alt="Breakdown Speed Challenge setup screen with question count, pace and difficulty options.">
+              <figcaption>Breakdown Speed Challenge</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/media-gallery.webp" width="720" height="1492" loading="lazy" alt="NSMQ media gallery showing video and photo content.">
+              <figcaption>Media Gallery</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/mastery.webp" width="720" height="1492" loading="lazy" alt="NSMQ Mastery screen listing subjects including Physics, Chemistry and Biology.">
+              <figcaption>NSMQ Mastery</figcaption>
+            </figure>
+          </div>
+        </section>
+        <p class="intro">Prep Hub brings learning and quiz activities into one account. Students can work through subject practice, past questions and mastery lessons, then use quiz modes to apply what they have studied. The app also includes competition and community areas. Sign-in is required for the app itself, while this page, the privacy policy and the terms remain readable without an account or JavaScript. The web app button opens the existing app entry route, where the current sign-in flow continues if no session is active.</p>
+        <section class="features" aria-label="App features">
+          <article class="feature">
+            <h2>Upload your slides</h2>
+            <p>Add lecture slides as a PDF, or as scanned pages and photos. Prep Hub reads them and builds a course from your own material, with short daily lessons you unlock a few at a time.</p>
+          </article>
+          <article class="feature">
+            <h2>Gates and active recall</h2>
+            <p>Each lesson ends with a gate: a short set of questions you must pass to move on. Active recall and spaced repetition bring back what you are about to forget, so it stays with you.</p>
+          </article>
+          <article class="feature">
+            <h2>Flashcards and Study Pulse</h2>
+            <p>Flashcards are made from the key ideas in your course. Study Pulse sends short reminders that fit your day, and Weak Spots collects the questions you missed so you can fix them.</p>
+          </article>
+          <article class="feature">
+            <h2>Exam mode and timetable</h2>
+            <p>Practise under exam conditions with timed questions from your course, and plan your revision in a study timetable that follows your lessons.</p>
+          </article>
+          <article class="feature">
+            <h2>Home</h2>
+            <p>Home is the dashboard and starting point for study, game, community and profile areas. It can show your streak, practice activity and accuracy when those records are available.</p>
+          </article>
+          <article class="feature">
+            <h2>Daily Challenge</h2>
+            <p>The morning Daily Challenge uses questions from Biology, Chemistry, Mathematics and Physics. Players buzz and speak answers, and the app records the round result.</p>
+          </article>
+          <article class="feature">
+            <h2>EduBot</h2>
+            <p>EduBot provides AI-generated study responses in chat, including explanations and follow-up turns. Responses are generated from your message and relevant study context sent to configured AI providers.</p>
+          </article>
+          <article class="feature">
+            <h2>Voice Battle setup</h2>
+            <p>Create or join a room and choose from the match options shown in the app. Players gather in the room and confirm readiness before a quiz begins.</p>
+          </article>
+          <article class="feature">
+            <h2>Voice Battle match</h2>
+            <p>During a match, players hear quiz prompts and speak their responses into the device microphone. Recognized answers go to the battle service for scoring and match results.</p>
+          </article>
+          <article class="feature">
+            <h2>Speed Math Arena</h2>
+            <p>Speed Math Arena offers timed mental-maths practice and competitive modes. After a round, players can review their score and related results.</p>
+          </article>
+        </section>
+        <section class="catalog" aria-labelledby="catalog-title">
+          <h2 id="catalog-title">All learning and competition features</h2>
+          <div class="features">
+            <article class="feature">
+              <h2>Daily Riddles and Extra Challenges</h2>
+              <p>Daily Riddles adds short reasoning questions with review, statistics and leaderboard screens. Optional morning and evening Extra Daily Challenges provide separate question rounds without replacing the regular daily game.</p>
+            </article>
+            <article class="feature">
+              <h2>Reference Library and Past Questions</h2>
+              <p>Browse science and mathematics material by subject, topic and unit, then open past NSMQ questions for practice. Question sets and review screens let students revisit material they have attempted.</p>
+            </article>
+            <article class="feature">
+              <h2>Practice and Review</h2>
+              <p>Practice screens let students work through questions and check answers. Review pages show completed questions and results so learners can return to the material they found difficult.</p>
+            </article>
+            <article class="feature">
+              <h2>Mastery and Study Notes</h2>
+              <p>Mastery organizes learning by subject and chapter, with progress attached to the learner’s study path. The Notes area provides subject and chapter reading screens for Biology, Chemistry, Physics and Mathematics.</p>
+            </article>
+            <article class="feature">
+              <h2>EduBot and AI Learning</h2>
+              <p>EduBot supports study conversations, explanations and follow-up questions. AI Learning and EduCoach provide additional guided help where those tools are enabled for the account.</p>
+            </article>
+            <article class="feature">
+              <h2>Speed Math Arena</h2>
+              <p>Speed Math includes daily rounds, practice, topic content, timed matches and result screens. Players can also review match history, achievements, rankings and available tournaments.</p>
+            </article>
+            <article class="feature">
+              <h2>Breakdown Speed Challenge</h2>
+              <p>This mode presents timed number challenges with selectable question counts, pace and difficulty. Separate results and leaderboard screens let players review their rounds.</p>
+            </article>
+            <article class="feature">
+              <h2>Voice Battle and Extra Trio</h2>
+              <p>Players can create or join live quiz rooms, choose a match format and confirm readiness before play. Voice Battle uses spoken answers captured by the device microphone, while Extra Trio has its own match and bracket screens.</p>
+            </article>
+            <article class="feature">
+              <h2>NSMQ League and Tournaments</h2>
+              <p>The League area includes match lobbies, live play, brackets and spectator views. Tournament pages show open, upcoming and completed events when they are available.</p>
+            </article>
+            <article class="feature">
+              <h2>Community and Chat Rooms</h2>
+              <p>Community screens support posts, conversations and room-based chat. Messages and posts are shown to the people participating in the relevant conversation or room.</p>
+            </article>
+            <article class="feature">
+              <h2>Ranks, Results and Certificates</h2>
+              <p>Leaderboards and result pages cover daily games, Speed Math and other competitions. The app also provides certificates and achievement screens for supported activities.</p>
+            </article>
+            <article class="feature">
+              <h2>NSMQ Tracker and Match Schedule</h2>
+              <p>Match pages show schedules, participating schools and available scores or live updates. Brackets and tracker screens provide additional context around NSMQ competitions.</p>
+            </article>
+            <article class="feature">
+              <h2>Schools and School Spotlight</h2>
+              <p>Students can search for schools, view school profiles and explore School Spotlight posts, predictions and support options. The School Challenge entry point may still be marked as coming soon in the app.</p>
+            </article>
+            <article class="feature">
+              <h2>News and Media Gallery</h2>
+              <p>News screens share NSMQ updates, and the Media Gallery organizes available videos and photos. Featured media can also appear on the home screen when published.</p>
+            </article>
+            <article class="feature">
+              <h2>Strategy Sheets and Periodic Table</h2>
+              <p>Strategy Sheets provide topic-based study material, with a separate periodic table reference. These tools sit alongside the subject lessons and practice areas.</p>
+            </article>
+            <article class="feature">
+              <h2>Profile, Notifications and Referrals</h2>
+              <p>Profile pages contain the learner’s account and school information, while notification settings control app alerts. Referral pages show the referral tools available to the account.</p>
+            </article>
+            <article class="feature">
+              <h2>Plans and Support Points</h2>
+              <p>Subscription screens show the plans and entitlements available to an account. Support Point purchase and payment-result screens handle the related in-app flows.</p>
+            </article>
+            <article class="feature">
+              <h2>Fair Play and Help</h2>
+              <p>Fair Play pages explain the rules for competitive modes. Support screens provide a place to find help with the app and account.</p>
+            </article>
+          </div>
+        </section>
+        <section class="info">
+          <h2>Who it’s for</h2>
+          <p>Prep Hub is for senior high and university students who want to study and practise, including learners preparing for Ghana’s National Science &amp; Maths Quiz (NSMQ). Teachers and families can support students as they study; the account and school profile are set up for individual learners. Activities are available in the app after sign-in, and the tools shown depend on the current account and app configuration.</p>
+          <h2>How we use your Google account</h2>
+          <p>When you choose Google sign-in, Prep Hub receives your Google account name and email, and may receive your profile photo and Google account identifier. Those details are used only to sign you in, operate your account and display your profile in the app. Google account data is not sold.</p>
+        </section>
+      </main>
+      <footer>
+        <span>Contact: <a href="mailto:support@froxlyn.com">support@froxlyn.com</a></span>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+        </nav>
+      </footer>
+    </div>
+      <script src="/favspin.js" defer></script>
+  </body>
+</html>

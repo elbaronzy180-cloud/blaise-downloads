@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Install EduBot</title>
+<link rel="manifest" href="/manifest-edubot.json" />
+<link rel="icon" href="/edubot-icon-192.png" />
+<link rel="apple-touch-icon" href="/edubot-icon-180.png" />
+<meta name="apple-mobile-web-app-capable" content="yes" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta name="apple-mobile-web-app-title" content="EduBot" />
+<meta name="apple-mobile-web-app-status-bar-style" content="default" />
+<meta name="theme-color" content="#ffffff" />
+<style>
+  *{box-sizing:border-box} body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f4f8fa;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:#0f172a;padding:24px}
+  .card{width:100%;max-width:420px;background:#fff;border:1px solid #e2e8f0;border-radius:24px;padding:32px 26px;text-align:center;box-shadow:0 10px 40px rgba(15,23,42,.08)}
+  img{width:96px;height:96px;border-radius:22px;box-shadow:0 6px 20px rgba(15,23,42,.15)} h1{margin:18px 0 6px;font-size:26px;letter-spacing:-.4px} p{margin:0 0 18px;color:#475569;line-height:1.5;font-size:15px}
+  button,a.btn{display:block;width:100%;border:0;border-radius:14px;background:#0f172a;color:#fff;font-size:16px;font-weight:600;padding:15px;text-decoration:none;cursor:pointer;margin-top:10px} a.alt{background:#eef2f6;color:#0f172a}
+  ol{text-align:left;color:#334155;line-height:1.6;font-size:15px;padding-left:20px;margin:0 0 6px} .hide{display:none}
+</style>
+</head>
+<body>
+<main class="card">
+  <img src="/edubot-icon-192.png" alt="EduBot" />
+  <h1>EduBot</h1>
+  <p>Your AI study partner. Install it and it opens straight into the chat, with its own icon.</p>
+  <button id="install" class="hide">Install EduBot</button>
+  <div id="ios" class="hide"><ol><li>Tap the Share button in Safari.</li><li>Choose <b>Add to Home Screen</b>.</li><li>Tap <b>Add</b>. EduBot appears with its own icon.</li></ol></div>
+  <div id="other" class="hide"><ol><li>Open the browser menu.</li><li>Choose <b>Install app</b> or <b>Add to Home screen</b>.</li></ol></div>
+  <a class="btn alt" href="/v2/edubot">Open EduBot here</a>
+</main>
+<script>
+  var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
+  if (standalone) { location.replace("/v2/edubot"); }
+  var ua = navigator.userAgent.toLowerCase(), ios = /iphone|ipad|ipod/.test(ua), deferred = null;
+  var btn = document.getElementById("install");
+  if (ios) document.getElementById("ios").className = "";
+  window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; btn.className = ""; document.getElementById("other").className = "hide"; });
+  window.addEventListener("appinstalled", function () { try { localStorage.setItem("ph_edubot_installed", "1"); } catch (e) {} location.replace("/v2/edubot"); });
+  btn.addEventListener("click", function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function () { deferred = null; btn.className = "hide"; }); });
+  if (!ios) setTimeout(function () { if (!deferred) document.getElementById("other").className = ""; }, 1500);
+</script>
+</body>
+</html>

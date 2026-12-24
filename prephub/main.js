@@ -1,4 +1,4 @@
-// Prep Hub for Windows: the website in its own window. What has been opened is kept on the PC, so it can be read without internet.
+// Prep Hub for Windows. The screens come from the installer and are shown under the app's own web address, so sign-in and the server treat it as Prep Hub.
 const { app, BrowserWindow, Menu, net, protocol, session, shell } = require("electron");
 const path = require("path");
 const { autoUpdater } = require("electron-updater");
@@ -20,7 +20,7 @@ function open() {
     if (/^(https?|mailto|tel):/i.test(url)) void shell.openExternal(url);
   });
   win.on("closed", () => { win = null; });
-  void win.loadURL(`https://${APP_HOST}/app`);
+  void win.loadURL(`https://${APP_HOST}/`);
 }
 
 if (!app.requestSingleInstanceLock()) app.quit();
@@ -29,7 +29,7 @@ else {
   app.on("window-all-closed", () => app.quit());
   app.whenReady().then(() => {
     Menu.setApplicationMenu(null);
-    protocol.handle("https", makeHandler({ cacheDir: path.join(app.getPath("userData"), "offline"), network: (req) => net.fetch(req, { bypassCustomProtocolHandlers: true }) }));
+    protocol.handle("https", makeHandler({ appDir: path.join(__dirname, "app"), cacheDir: path.join(app.getPath("userData"), "offline"), network: (req) => net.fetch(req, { bypassCustomProtocolHandlers: true }) }));
     session.defaultSession.setPermissionRequestHandler((_wc, permission, done) => done(["media", "clipboard-sanitized-write", "fullscreen"].includes(permission)));
     open();
     // a newer version is downloaded in the background and installed when the app is next closed

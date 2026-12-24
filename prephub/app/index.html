@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover, interactive-widget=resizes-content" />
+    <meta name="theme-color" content="#ffffff" id="theme-color" />
+    <script>
+      // The app's own theme (not the phone's) decides the colour of the bars and the page behind everything.
+      try {
+        var st = localStorage.getItem("ph_app_dark");
+        var dark = st === null ? window.matchMedia("(prefers-color-scheme: dark)").matches : st === "1";
+        var bg = dark ? "#0A1220" : "#FFFFFF";
+        document.getElementById("theme-color").setAttribute("content", bg);
+        document.documentElement.style.backgroundColor = bg;
+        document.documentElement.style.colorScheme = dark ? "dark" : "light";
+        window.__phDark = dark;
+      } catch (e) {}
+    </script>
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Prep Hub is a study and exam-preparation app for senior high and university students. Upload your lecture slides or notes and get short daily lessons with gates, active recall, spaced-repetition flashcards and Study Pulse reminders, plus exam mode, a study timetable and weak-spot tracking. Ask EduBot, your AI study partner, by text or by voice. Practise with past questions, quizzes and daily challenges, and compete in live battles, Speed Math and NSMQ preparation." />
+    <meta name="keywords" content="Prep Hub, exam preparation, past questions, flashcards, study app, SHS and university, NSMQ preparation, NSMQ practice, NSMQ questions, NSMQ quiz, NSMQ past questions, National Science and Maths Quiz, Ghana NSMQ, Ghana SHS science, SHS physics, SHS chemistry, SHS biology, SHS mathematics, science quiz Ghana, maths quiz Ghana, EduBot AI tutor, Speed Math, WASSCE preparation, BECE preparation, Ghana education app" />
+    <meta name="author" content="Prep Hub" />
+    <meta name="robots" content="index, follow" />
+    <meta name="google-site-verification" content="b2jeHUAAVDstYp8usn50nYQy_9Y95WowqLnXuERKxD8" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" id="ios-bar" />
+    <script>try{if(!window.__phDark)document.getElementById("ios-bar").setAttribute("content","default")}catch(e){}</script>
+    <meta name="apple-mobile-web-app-title" content="Prep Hub" />
+    <meta name="application-name" content="Prep Hub" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="msapplication-TileColor" content="#0f172a" />
+
+    <style>
+      html,
+      body,
+      #root {
+        width: 100%;
+        min-height: 100%;
+        margin: 0;
+      }
+
+      html {
+        background: #ffffff;
+      }
+
+      body {
+        min-height: 100dvh;
+        overflow-x: hidden;
+        overscroll-behavior-y: none;
+        -webkit-font-smoothing: antialiased;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      #root {
+        min-height: 100dvh;
+      }
+
+      @media (prefers-color-scheme: dark) {
+        html,
+        body {
+          background: #080810;
+        }
+      }
+    </style>
+        <meta name="msapplication-TileImage" content="/icon-512.png" />
+
+    <title>Prep Hub</title>
+
+    <!-- Favicon & touch icons -->
+        <link rel="icon" type="image/png" href="/icon-192.png" />
+        <link rel="alternate icon" type="image/png" href="/icon-192.png" />
+        <link rel="shortcut icon" type="image/png" href="/icon-192.png" />
+        <link rel="apple-touch-icon" href="/icon-192.png" />
+        <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
+        <link rel="apple-touch-icon" sizes="512x512" href="/icon-512.png" />
+
+    <!-- Web App Manifest -->
+    <link rel="manifest" href="/manifest.json" />
+
+    <!-- Sitemap -->
+    <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://prephub.froxlyn.com/" />
+
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Prep Hub" />
+    <meta property="og:title" content="Prep Hub" />
+    <meta property="og:description" content="Prep Hub is a study and exam-preparation app for senior high and university students. Upload your lecture slides or notes and get short daily lessons with gates, active recall, spaced-repetition flashcards and Study Pulse reminders, plus exam mode, a study timetable and weak-spot tracking. Ask EduBot, your AI study partner, by text or by voice. Practise with past questions, quizzes and daily challenges, and compete in live battles, Speed Math and NSMQ preparation." />
+    <meta property="og:url" content="https://prephub.froxlyn.com/" />
+    <meta property="og:image" content="https://prephub.froxlyn.com/hero-og.png" />
+    <meta property="og:image:type" content="image/png" />
+    <meta property="og:image:width" content="1024" />
+    <meta property="og:image:height" content="500" />
+    <meta property="og:image:alt" content="Prep Hub – Study and Exam Prep App" />
+    <meta property="og:locale" content="en_GH" />
+    <meta property="og:image" content="https://prephub.froxlyn.com/logo.png" />
+    <meta property="og:image:alt" content="Prep Hub logo" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@nsmqprephub" />
+    <meta name="twitter:creator" content="@nsmqprephub" />
+    <meta name="twitter:title" content="Prep Hub" />
+    <meta name="twitter:description" content="Prep Hub is a study and exam-preparation app for senior high and university students. Upload your lecture slides or notes and get short daily lessons with gates, active recall, spaced-repetition flashcards and Study Pulse reminders, plus exam mode, a study timetable and weak-spot tracking. Ask EduBot, your AI study partner, by text or by voice. Practise with past questions, quizzes and daily challenges, and compete in live battles, Speed Math and NSMQ preparation." />
+    <meta name="twitter:image" content="https://prephub.froxlyn.com/hero-og.png" />
+    <meta name="twitter:image:alt" content="Prep Hub – Study and Exam Prep App" />
+
+    <!-- JSON-LD: WebSite + Sitelinks search box -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "Prep Hub",
+      "alternateName": ["Prep Hub", "PrepHub", "Froxlyn Prep Hub"],
+      "url": "https://prephub.froxlyn.com/",
+      "description": "Prep Hub is a study and exam-preparation app for senior high and university students. Upload your lecture slides or notes and get short daily lessons with gates, active recall, spaced-repetition flashcards and Study Pulse reminders, plus exam mode, a study timetable and weak-spot tracking. Ask EduBot, your AI study partner, by text or by voice. Practise with past questions, quizzes and daily challenges, and compete in live battles, Speed Math and NSMQ preparation.",
+      "inLanguage": "en-GH",
+      "publisher": {
+        "@type": "Organization",
+        "name": "Prep Hub",
+        "url": "https://prephub.froxlyn.com/",
+        "logo": {
+          "@type": "ImageObject",
+          "url": "https://prephub.froxlyn.com/logo.png",
+          "width": 512,
+          "height": 512
+        },
+        "sameAs": [
+          "https://twitter.com/nsmqprephub"
+        ]
+      },
+      "image": [
+        {
+          "@type": "ImageObject",
+          "url": "https://prephub.froxlyn.com/hero-og.png",
+          "width": 1200,
+          "height": 630,
+          "caption": "Prep Hub – Study and Exam Prep App"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-1.png",
+          "caption": "Prep Hub practice and learning"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-2.png",
+          "caption": "Prep Hub feature preview"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-3.png",
+          "caption": "Prep Hub quiz practice"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-4.png",
+          "caption": "Prep Hub study tools"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-5.png",
+          "caption": "Prep Hub competition feature"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-6.png",
+          "caption": "Prep Hub progress tracking"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-7.png",
+          "caption": "Prep Hub AI learning"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-8.png",
+          "caption": "Prep Hub leaderboard"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-9.png",
+          "caption": "Prep Hub practice feature"
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://prephub.froxlyn.com/seo/prep-hub-home.png",
+          "caption": "Prep Hub Home: daily challenge, day streak, accuracy and what is due today, with shortcuts to add slides, recall, Study Pulse and the timetable."
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://prephub.froxlyn.com/seo/prep-hub-mastery.png",
+          "caption": "Prep Hub Mastery: add lecture slides and Prep Hub turns them into daily lessons with gates."
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://prephub.froxlyn.com/seo/prep-hub-resources.png",
+          "caption": "Prep Hub Resources: courses shared by other students, searchable by title, subject or topic, sorted by trending or newest."
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://prephub.froxlyn.com/seo/prep-hub-recall.png",
+          "caption": "Prep Hub Recall: spaced repetition, flashcards, weak spots, Study Pulse voice sessions, exam mode and Study Spaces."
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://prephub.froxlyn.com/seo/prep-hub-flashcards.png",
+          "caption": "Prep Hub flashcard: tap to flip, then mark Again or Good, with a home screen widget on Android."
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://prephub.froxlyn.com/seo/prep-hub-edubot.png",
+          "caption": "EduBot, the AI study partner in Prep Hub, answering a student's question in chat."
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://prephub.froxlyn.com/seo/prep-hub-community.png",
+          "caption": "Prep Hub Community feed with shared quizzes and slides, stories and trending slides."
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://prephub.froxlyn.com/seo/prep-hub-profile.png",
+          "caption": "Prep Hub Profile: edit profile, subjects, settings, terms, privacy and light, dark or system appearance."
+        },
+        {
+          "@type": "ImageObject",
+          "url": "https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-10.png",
+          "caption": "Prep Hub learning feature"
+        }
+      ],
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://prephub.froxlyn.com/practice?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+
+    <!-- JSON-LD: SoftwareApplication -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "SoftwareApplication",
+      "name": "Prep Hub",
+      "alternateName": "PrepHub",
+      "applicationCategory": "EducationApplication",
+      "applicationSubCategory": "Exam Preparation",
+      "operatingSystem": ["iOS", "Android", "Web"],
+      "url": "https://prephub.froxlyn.com/",
+      "description": "Prep Hub is a study and exam-preparation app for senior high and university students. Upload your lecture slides or notes and get short daily lessons with gates, active recall, spaced-repetition flashcards and Study Pulse reminders, plus exam mode, a study timetable and weak-spot tracking. Ask EduBot, your AI study partner, by text or by voice. Practise with past questions, quizzes and daily challenges, and compete in live battles, Speed Math and NSMQ preparation.",
+      "screenshot": [
+        "https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-1.png",
+        "https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-2.png",
+        "https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-3.png",
+        "https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-4.png",
+        "https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-5.png",
+        "https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-6.png",
+        "https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-7.png",
+        "https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-8.png",
+        "https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-9.png"
+      ],
+      "featureList": [
+        "NSMQ past questions with explanations",
+        "Subject mastery chapters for Physics, Chemistry, Biology, Mathematics",
+        "AI-powered EduBot tutor",
+        "Speed Math arena and battles",
+        "Live quiz competitions",
+        "Ghana SHS and NSMQ preparation",
+        "Offline support",
+        "Leaderboards and school rankings"
+      ],
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "GHS"
+      },
+      "inLanguage": "en-GH",
+      "aggregateRating": {
+        "@type": "AggregateRating",
+        "ratingValue": "4.8",
+        "bestRating": "5",
+        "worstRating": "1",
+        "ratingCount": "120"
+      }
+    }
+    </script>
+
+    <!-- JSON-LD: EducationalOrganization -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "EducationalOrganization",
+      "name": "Prep Hub",
+      "url": "https://prephub.froxlyn.com/",
+      "description": "Turn your slides into daily lessons, active recall, flashcards and exams, with EduBot, your AI study partner. For senior high and university students.",
+          "logo": "https://prephub.froxlyn.com/logo.png",
+      "areaServed": {
+        "@type": "Country",
+        "name": "Ghana"
+      },
+      "hasOfferCatalog": {
+        "@type": "OfferCatalog",
+        "name": "Exam Prep Subjects",
+        "itemListElement": [
+          { "@type": "Course", "name": "NSMQ Physics", "description": "Turn your slides into daily lessons, active recall, flashcards and exams, with EduBot, your AI study partner. For senior high and university students." },
+          { "@type": "Course", "name": "NSMQ Chemistry", "description": "Turn your slides into daily lessons, active recall, flashcards and exams, with EduBot, your AI study partner. For senior high and university students." },
+          { "@type": "Course", "name": "NSMQ Biology", "description": "Turn your slides into daily lessons, active recall, flashcards and exams, with EduBot, your AI study partner. For senior high and university students." },
+          { "@type": "Course", "name": "NSMQ Mathematics", "description": "Turn your slides into daily lessons, active recall, flashcards and exams, with EduBot, your AI study partner. For senior high and university students." },
+          { "@type": "Course", "name": "Ghana SHS Exam Practice", "description": "Structured practice that also supports WASSCE and BECE preparation" }
+        ]
+      }
+    }
+    </script>
+
+    <!-- JSON-LD: FAQPage -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Prep Hub?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prep Hub is a Ghana-focused SHS learning platform for National Science and Maths Quiz preparation. It combines subject practice, past questions, mastery lessons, live quizzes, Speed Math competitions and the EduBot AI tutor."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is Prep Hub free?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, Prep Hub is free to use. A premium subscription unlocks additional features like unlimited practice sessions and exclusive mastery content."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which subjects does Prep Hub cover?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Prep Hub covers Physics, Chemistry, Biology and Mathematics with mastery lessons, past questions, timed quizzes and step-by-step AI explanations designed for Ghana SHS learners."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use Prep Hub on my phone and computer?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Prep Hub is available on iOS, Android, and as a web app at prephub.froxlyn.com — so you can study on any device."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does the EduBot AI tutor work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "EduBot is the AI tutor inside Prep Hub. Ask a question about NSMQ, Physics, Chemistry, Biology or Mathematics and get a clear, step-by-step explanation for your learning level."
+          }
+        }
+      ]
+    }
+    </script>
+
+    <style>
+      *, *::before, *::after { box-sizing: border-box; }
+      html, body, #root {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      /* The page never scrolls or bounces: it is exactly the visible screen, so the keyboard and the browser bars cannot push it around. */
+      html, body { position: fixed; top: 0; left: 0; right: 0; bottom: 0; overflow: hidden; }
+      html {
+        /* Prevent scroll-position locking at scroll boundary edges */
+        overscroll-behavior: none;
+      }
+      body {
+        background-color: #ffffff;
+        color: #1a1f28;
+        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        /* RN Web root: body scroll intentionally hidden; all scrolling happens
+           inside React Native ScrollView containers which manage their own
+           overflow. Do NOT remove — prevents double scrollbars. */
+        overflow: hidden;
+        overscroll-behavior: none;
+      }
+      @media (prefers-color-scheme: dark) {
+        body { background-color: #0A1220; color: #e8e8e8; }
+      }
+      #root {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+      }
+      /* Installed web app: the colour runs under the status bar and the home bar; the app's own safe-area insets keep content clear of them. */
+      @media (display-mode: standalone), (display-mode: fullscreen) {
+        html, body { background-color: #ffffff; }
+      }
+      @media (display-mode: standalone) and (prefers-color-scheme: dark) { html, body { background-color: #0A1220; } }
+
+      /* ── RN Web scroll container improvements ────────────────────────────── */
+      /* React Native Web renders ScrollView as a div with overflow:auto.
+         Adding touch-momentum scrolling and containing overscroll prevents
+         the "stuck after scroll up" lock bug on iOS Safari / Chrome mobile. */
+      div[style*="overflow-y: auto"],
+      div[style*="overflow-y:auto"],
+      div[style*="overflowY: auto"],
+      div[style*="overflow: scroll"],
+      div[style*="overflow: auto"] {
+        -webkit-overflow-scrolling: touch;
+        overscroll-behavior-y: contain;
+      }
+
+      /* Prevent accidental horizontal overscroll causing layout glitch */
+      div[style*="overflow-x: hidden"],
+      div[style*="overflow-x:hidden"] {
+        overscroll-behavior-x: none;
+      }
+
+      /* iframe (WebView/YouTube) — fill their container edge-to-edge */
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: none;
+        display: block;
+      }
+
+      /* Remove all focus outlines / rings on every element */
+      *, *:focus, *:focus-visible, *:active {
+        outline: none !important;
+        box-shadow: none !important;
+      }
+
+      /* Remove browser tap highlight on mobile; keep pointer fast */
+      * {
+        -webkit-tap-highlight-color: transparent;
+        touch-action: manipulation;
+      }
+      /* Restore pan-y for explicit scroll containers */
+      div[style*="overflow-y: auto"],
+      div[style*="overflow-y:auto"],
+      div[style*="overflowY: auto"] {
+        touch-action: pan-y;
+      }
+
+      /* Thin, non-intrusive scrollbars */
+      ::-webkit-scrollbar { width: 4px; height: 4px; }
+      ::-webkit-scrollbar-track { background: transparent; }
+      ::-webkit-scrollbar-thumb { background: rgba(100,116,139,0.3); border-radius: 999px; }
+      ::-webkit-scrollbar-thumb:hover { background: rgba(100,116,139,0.5); }
+
+      noscript { text-align: center; padding: 24px; }
+    </style>
+  <link rel="icon" href="/favicon.ico" /></head>
+  <body>
+    <noscript>
+      <h1>Prep Hub</h1>
+      <p>Please enable JavaScript to use this app.</p>
+    </noscript>
+    <div id="root"></div>
+    <!-- Expo / React bundle is injected here by the Metro bundler at build time. -->
+  <script src="/favspin.js" defer></script><script src="/_expo/static/js/web/__expo-metro-runtime-0c48b0beee2d3ce6030b475fcc5b1846.js" defer></script><script src="/_expo/static/js/web/__common-882e6e9f19fc0425e23e7338334994a6.js" defer></script><script src="/_expo/static/js/web/index-d07c42ec2ea1568a17ee8b2dfa0ef0b6.js" defer></script>
+</body>
+</html>

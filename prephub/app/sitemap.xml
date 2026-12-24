@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
+  <url>
+    <loc>https://prephub.froxlyn.com/</loc>
+    <lastmod>2026-08-15T20:13:55Z</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://prephub.froxlyn.com/hero-og.png</image:loc>
+      <image:title>Prep Hub learning platform</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-1.png</image:loc>
+      <image:title>Prep Hub practice and learning</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-2.png</image:loc>
+      <image:title>Prep Hub feature preview</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-3.png</image:loc>
+      <image:title>Prep Hub quiz practice</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://prephub.froxlyn.com/seo/nsmq-prep-hub-feature-4.png</image:loc>
+      <image:title>Prep Hub study tools</image:title>
+    </image:image>
+    <image:image>
+      <image:loc>https://prephub.froxlyn.com/seo/prep-hub-home.png</image:loc>
+      <image:title>Home</image:title>
+      <image:caption>Prep Hub Home: daily challenge, day streak, accuracy and what is due today, with shortcuts to add slides, recall, Study Pulse and the timetable.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://prephub.froxlyn.com/seo/prep-hub-mastery.png</image:loc>
+      <image:title>Mastery</image:title>
+      <image:caption>Prep Hub Mastery: add lecture slides and Prep Hub turns them into daily lessons with gates.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://prephub.froxlyn.com/seo/prep-hub-resources.png</image:loc>
+      <image:title>Shared resources</image:title>
+      <image:caption>Prep Hub Resources: courses shared by other students, searchable by title, subject or topic, sorted by trending or newest.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://prephub.froxlyn.com/seo/prep-hub-recall.png</image:loc>
+      <image:title>Recall</image:title>
+      <image:caption>Prep Hub Recall: spaced repetition, flashcards, weak spots, Study Pulse voice sessions, exam mode and Study Spaces.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://prephub.froxlyn.com/seo/prep-hub-flashcards.png</image:loc>
+      <image:title>Flashcards</image:title>
+      <image:caption>Prep Hub flashcard: tap to flip, then mark Again or Good, with a home screen widget on Android.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://prephub.froxlyn.com/seo/prep-hub-edubot.png</image:loc>
+      <image:title>EduBot</image:title>
+      <image:caption>EduBot, the AI study partner in Prep Hub, answering a student's question in chat.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://prephub.froxlyn.com/seo/prep-hub-community.png</image:loc>
+      <image:title>Community</image:title>
+      <image:caption>Prep Hub Community feed with shared quizzes and slides, stories and trending slides.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://prephub.froxlyn.com/seo/prep-hub-profile.png</image:loc>
+      <image:title>Profile</image:title>
+      <image:caption>Prep Hub Profile: edit profile, subjects, settings, terms, privacy and light, dark or system appearance.</image:caption>
+    </image:image>
+  </url>
+  <url><loc>https://prephub.froxlyn.com/about</loc><changefreq>monthly</changefreq><priority>0.6</priority></url>
+
+  <url><loc>https://prephub.froxlyn.com/practice</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/mastery</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/library</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/past-questions</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/strategy-sheets</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/speed-math</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/edubot</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/ai-learning</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/nsmq-generator</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/topic-question-generator</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+
+  <url><loc>https://prephub.froxlyn.com/nsmq-tracker</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/match-schedule</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/live-match</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/news</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/media-gallery</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/leaderboard</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/community</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/school-search</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/school-challenges</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/breakdown-challenge</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/tournament</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/tournament-hub</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/fair-play</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/subscribe</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/support</loc><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://prephub.froxlyn.com/terms</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+  <url><loc>https://prephub.froxlyn.com/privacy</loc><changefreq>monthly</changefreq><priority>0.3</priority></url>
+</urlset>

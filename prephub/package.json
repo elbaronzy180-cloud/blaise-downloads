@@ -23,7 +23,8 @@
     "files": [
       "main.js",
       "offline.js",
-      "icon.png"
+      "icon.png",
+      "app/**"
     ],
     "directories": {
       "output": "dist"

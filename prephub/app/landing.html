@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Prep Hub</title>
+    <meta name="description" content="Turn your slides into daily lessons, active recall, flashcards and exams, with EduBot, your AI study partner. For senior high and university students.">
+    <link rel="canonical" href="https://prephub.froxlyn.com/">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Prep Hub">
+    <meta property="og:description" content="Science and maths practice, daily quizzes, AI tutoring, Voice Battle and Speed Math Arena.">
+    <meta property="og:url" content="https://prephub.froxlyn.com/">
+    <style>
+      :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; color: #0f172a; background: #fff; font-synthesis: none; text-rendering: optimizeLegibility; }
+      * { box-sizing: border-box; }
+      body { margin: 0; background: #fff; color: #0f172a; font-size: 16px; line-height: 1.7; }
+      a { color: #2563eb; text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .wrap { width: min(100% - 40px, 1040px); margin: 0 auto; }
+      .nav { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 24px 0; border-bottom: 1px solid #e2e8f0; }
+      .brand { color: #0f172a; font-weight: 700; font-size: 17px; letter-spacing: -.02em; white-space: nowrap; }
+      .nav-links { display: flex; align-items: center; justify-content: flex-end; flex-wrap: wrap; gap: 18px; font-size: 14px; }
+      .hero { padding: 76px 0 64px; }
+      h1, h2, h3, p { margin-top: 0; }
+      h1 { margin-bottom: 14px; font-size: clamp(2.35rem, 7vw, 4rem); line-height: 1.08; letter-spacing: -.055em; }
+      .lead { max-width: 690px; margin-bottom: 28px; color: #334155; font-size: clamp(1.08rem, 2.4vw, 1.28rem); line-height: 1.6; }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; }
+      .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 11px 17px; border: 1px solid #2563eb; border-radius: 8px; background: #2563eb; color: #fff; font-weight: 650; line-height: 1.25; transition: background-color .15s ease, color .15s ease, border-color .15s ease; }
+      .button:hover { opacity: .86; color: #fff; text-decoration: none; }
+      .button.secondary { background: #fff; color: #2563eb; }
+      .button.secondary:hover { opacity: .82; }
+      .nav-button { min-height: 36px; padding: 7px 11px; font-size: 13px; }
+      .intro { max-width: 850px; padding: 0 0 58px; color: #334155; }
+      .features { display: grid; grid-template-columns: 1fr; gap: 18px 42px; padding: 8px 0 60px; }
+      .feature { padding-top: 18px; border-top: 1px solid #e2e8f0; }
+      .feature h2 { margin-bottom: 8px; font-size: 1.2rem; line-height: 1.35; letter-spacing: -.02em; }
+      .feature p { margin-bottom: 0; color: #475569; }
+      .screen-gallery { padding: 0 0 48px; }
+      .screen-gallery h2 { margin-bottom: 16px; font-size: 1.2rem; }
+      .screens { display: grid; grid-template-columns: 1fr; gap: 18px; }
+      .screen-card { margin: 0; padding: 8px; border: 1px solid #e2e8f0; border-radius: 12px; background: #fff; box-shadow: 0 8px 24px rgba(15,23,42,.08); }
+      .screen-card img { display: block; width: 100%; height: auto; border-radius: 8px; }
+      .screen-card figcaption { padding: 8px 4px 2px; color: #475569; font-size: 14px; }
+      .info { max-width: 850px; padding: 20px 0 38px; border-top: 1px solid #e2e8f0; }
+      .info h2 { margin-bottom: 8px; font-size: 1.2rem; line-height: 1.35; }
+      .info p { margin-bottom: 24px; color: #475569; }
+
+      .gal-sub { margin: -6px 0 16px; color: #64748b; font-size: 15px; max-width: 640px; }
+      .gal-h2 { margin: 36px 0 8px !important; }
+      .rail { display: flex; gap: 16px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 4px 2px 18px; margin: 0 -2px; -webkit-overflow-scrolling: touch; scrollbar-width: thin; }
+      .shot { flex: 0 0 min(64vw, 250px); margin: 0; scroll-snap-align: start; }
+      .shot img { display: block; width: 100%; height: auto; border: 1px solid #dbe3ee; border-radius: 22px; background: #fff; box-shadow: 0 10px 30px rgba(15,23,42,.10); }
+      .shot figcaption { padding: 10px 4px 0; color: #475569; font-size: 14px; font-weight: 600; }
+      footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 24px; padding: 24px 0 36px; border-top: 1px solid #e2e8f0; color: #475569; font-size: 14px; }
+      .footer-links { display: flex; flex-wrap: wrap; gap: 18px; }
+      @media (min-width: 700px) {
+        .wrap { width: min(100% - 64px, 1040px); }
+        .hero { padding-top: 96px; padding-bottom: 78px; }
+        .features { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px 54px; }
+        .screens { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      }
+      @media (max-width: 560px) {
+        .nav { align-items: flex-start; flex-direction: column; gap: 12px; }
+        .nav-links { justify-content: flex-start; gap: 10px 16px; }
+        .hero { padding-top: 58px; }
+      }
+      @media (prefers-reduced-motion: reduce) { .button, .send, .prompt { transition: none; } }
+      /* Full-screen start: a prompt box first, everything else below. */
+      .stage { min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: radial-gradient(1100px 520px at 50% -8%, #e6f4fa 0%, rgba(255,255,255,0) 70%), #fff; }
+      .stage .nav { border-bottom: 0; padding: 20px 0; }
+      .hero-prompt { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 24px 0 64px; }
+      .hero-prompt h1 { font-size: clamp(2rem, 5.2vw, 3.4rem); letter-spacing: -.045em; margin-bottom: 12px; }
+      .hero-prompt .lead { margin: 0 auto 30px; max-width: 600px; font-size: clamp(1rem, 2vw, 1.15rem); color: #475569; }
+      .prompt { width: min(100%, 720px); background: #fff; border: 1px solid #d5dce6; border-radius: 24px; box-shadow: 0 12px 40px rgba(15,23,42,.10), 0 1px 3px rgba(15,23,42,.06); padding: 14px 14px 12px 20px; text-align: left; transition: box-shadow .2s, border-color .2s; }
+      .prompt:focus-within { border-color: #0E7FA6; box-shadow: 0 14px 44px rgba(14,127,166,.18), 0 1px 3px rgba(15,23,42,.06); }
+      .prompt textarea { display: block; width: 100%; min-height: 64px; max-height: 220px; border: 0; outline: 0; resize: none; background: transparent; font: inherit; font-size: 17px; line-height: 1.55; color: #0f172a; padding: 6px 0; }
+      .prompt textarea::placeholder { color: #94a3b8; }
+      .prompt-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-top: 6px; }
+      .prompt-hint { font-size: 13px; color: #64748b; }
+      .send { flex: none; width: 44px; height: 44px; border: 0; border-radius: 50%; background: #0E7FA6; color: #fff; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; transition: opacity .15s, transform .15s; }
+      .send:disabled { opacity: .35; cursor: default; }
+      .send:not(:disabled):hover { transform: translateY(-1px); }
+      .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 20px; max-width: 720px; }
+      .chip { border: 1px solid #d5dce6; background: #fff; color: #334155; border-radius: 999px; padding: 8px 14px; font: inherit; font-size: 14px; line-height: 1.3; cursor: pointer; transition: background .15s, border-color .15s; }
+      .chip:hover { background: #f1f7fb; border-color: #b8d7e6; }
+      .hero-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 30px; }
+      .hero-prompt .legal-row { margin-top: 18px; font-size: 13px; }
+      .hero-prompt .legal-row a { font-size: 13px; font-weight: 600; }
+      .below { padding-top: 24px; }
+      @media (max-width: 560px) { .prompt { border-radius: 20px; padding: 12px 12px 10px 16px; } .stage .nav { flex-direction: row; align-items: center; } .stage .nav-links a:not(.button) { display: none; } }
+
+      .footer-links a, .legal-row a { font-size: 17px; font-weight: 650; color: #1d4ed8; text-decoration: underline; text-underline-offset: 3px; }
+      .legal-row { margin: 22px 0 0; color: #334155; font-size: 16px; }
+    
+      /* Prep Hub knot beside the name: turns a fifth of a turn, rests, repeats (seamless, the knot repeats every 72 degrees). */
+      .brand { display: inline-flex; align-items: center; gap: 10px; }
+      .knot { display: block; animation: knot 3.6s cubic-bezier(.65, 0, .35, 1) infinite; }
+      @keyframes knot { 0%, 12% { transform: rotate(0); } 72%, 100% { transform: rotate(72deg); } }
+      @media (prefers-reduced-motion: reduce) { .knot { animation: none; } }
+    
+      /* Soft living glow along the bottom of the start screen, like the Live voice backdrop. It brightens while you type. */
+      .stage { position: relative; overflow: hidden; isolation: isolate; }
+      .stage > * { position: relative; z-index: 1; }
+      .glow { position: absolute !important; left: 0; right: 0; bottom: 0; height: 62%; z-index: 0 !important; pointer-events: none; overflow: hidden; }
+      .glow i { position: absolute; bottom: -22%; width: 46vmax; height: 46vmax; border-radius: 50%; filter: blur(70px); opacity: .55; will-change: transform; }
+      .glow i:nth-child(1) { left: -8%; background: radial-gradient(circle, #19B7D4 0%, rgba(25,183,212,0) 68%); animation: gl1 14s ease-in-out infinite alternate; }
+      .glow i:nth-child(2) { left: 30%; background: radial-gradient(circle, #4F7CFF 0%, rgba(79,124,255,0) 68%); animation: gl2 17s ease-in-out infinite alternate; }
+      .glow i:nth-child(3) { right: -10%; background: radial-gradient(circle, #34D399 0%, rgba(52,211,153,0) 68%); animation: gl3 15s ease-in-out infinite alternate; }
+      .stage:focus-within .glow i { opacity: .8; }
+      .glow i { transition: opacity .6s; }
+      @keyframes gl1 { to { transform: translate(14vw, -7vh) scale(1.12); } }
+      @keyframes gl2 { to { transform: translate(-12vw, -10vh) scale(.92); } }
+      @keyframes gl3 { to { transform: translate(-10vw, -6vh) scale(1.1); } }
+      @media (prefers-reduced-motion: reduce) { .glow i { animation: none; } }
+    </style>
+    <script>
+      // on about.prephub.froxlyn.com this page stands alone: the app itself lives on prephub.froxlyn.com
+      var APP = location.hostname === "about.prephub.froxlyn.com" ? "https://prephub.froxlyn.com" : "";
+      if (!APP && location.hash.indexOf("#ask=") === 0) {
+        try { localStorage.setItem("ph_pending_msg", JSON.stringify({ text: decodeURIComponent(location.hash.slice(5)).slice(0, 2000), at: Date.now() })); } catch (err) {}
+        window.location.replace("/app");
+      }
+      if (APP) document.addEventListener("DOMContentLoaded", function () {
+        document.querySelectorAll('a[href="/app"], a[href="/sign-in"]').forEach(function (a) { a.href = APP + a.getAttribute("href"); });
+      });
+    </script>
+    <script>
+      try {
+        const hasCookie = document.cookie.split(";").some((item) => item.trim().startsWith("nsmq_sid="));
+        if (hasCookie) window.location.replace("/app");
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <div class="stage">
+    <div class="glow" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <header class="nav">
+        <a class="brand" href="/"><img class="knot" src="/logo-knot.png" width="30" height="30" alt="">Prep Hub</a>
+        <nav class="nav-links" aria-label="Main navigation">
+          <a href="/about">About</a>
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+          <a class="button nav-button" href="/sign-in">Sign in</a>
+        </nav>
+      </header>
+    </div>
+    <main class="wrap hero-prompt">
+      <h1>What do you want to learn today?</h1>
+      <p class="lead">Prep Hub turns your slides into daily lessons, active recall, flashcards and exams, with EduBot, your AI study partner. For senior high and university students.</p>
+      <form class="prompt" id="ask" autocomplete="off">
+        <label for="q" class="sr" style="position:absolute;left:-9999px">Ask EduBot</label>
+        <textarea id="q" rows="2" maxlength="2000" placeholder="Ask EduBot anything: explain a topic, quiz me, plan my revision"></textarea>
+        <div class="prompt-row">
+          <span class="prompt-hint">You will sign in next. Your message is sent as soon as you are in.</span>
+          <button class="send" id="go" type="submit" aria-label="Send" disabled>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"/><path d="M5 12l7-7 7 7"/></svg>
+          </button>
+        </div>
+      </form>
+      <div class="chips" aria-label="Ideas">
+        <button type="button" class="chip">Explain photosynthesis simply</button>
+        <button type="button" class="chip">Quiz me on quadratic equations</button>
+        <button type="button" class="chip">Make a 7-day revision plan</button>
+        <button type="button" class="chip">Summarise Newton's laws with examples</button>
+      </div>
+      <div class="hero-actions">
+        <a class="button secondary" href="/app">Open the web app</a>
+        <a class="button secondary" href="https://play.google.com/store/apps/details?id=com.elbaronn.nsmqprephub" target="_blank" rel="noopener noreferrer">Get it on Google Play</a>
+      </div>
+      <aside id="pc-card" hidden style="display:none;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;margin:18px auto 0;padding:16px 20px;max-width:560px;border:1px solid #d9e2ea;border-radius:18px;background:#fff;color:#111418;text-align:left">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#0E7FA6" stroke-width="1.6" aria-hidden="true"><rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19h20"/></svg>
+        <div style="flex:1;min-width:200px"><strong>Prep Hub for Windows</strong><div style="font-size:14px;color:#5b6673">Its own window, reading that works offline, automatic updates</div></div>
+        <a class="button" href="/pc">Download for PC</a>
+      </aside>
+      <script>
+        // shown only once the installer is really there
+        fetch("https://api.github.com/repos/elbaronzy180-cloud/blaise-downloads/releases/tags/prephub").then(function (r) { return r.ok ? r.json() : null; }).then(function (x) {
+          if (!x || !(x.assets || []).some(function (a) { return a.name === "PrepHub-Setup.exe"; })) return;
+          var card = document.getElementById("pc-card"); card.hidden = false; card.style.display = "flex";
+        }).catch(function () {});
+      </script>
+      <p class="legal-row">By using Prep Hub you agree to our <a href="/terms">Terms of Service</a> and <a href="/privacy">Privacy Policy</a>.</p>
+    </main>
+    </div>
+    <div class="wrap below">
+      <main>
+        <section class="screen-gallery" aria-labelledby="screen-gallery-heading">
+          <h2 id="screen-gallery-heading">Prep Hub, screen by screen</h2>
+          <p class="gal-sub">Real screens from the app. Prep Hub for university and senior high study:</p>
+          <div class="rail">
+            <figure class="shot">
+              <img src="/screens/ph-home.webp" width="720" height="1480" loading="lazy" alt="Prep Hub Home: daily challenge, day streak, accuracy and what is due today, with shortcuts to add slides, recall, Study Pulse and the timetable.">
+              <figcaption>Home</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/ph-mastery.webp" width="720" height="1480" loading="lazy" alt="Prep Hub Mastery: add lecture slides and Prep Hub turns them into daily lessons with gates.">
+              <figcaption>Mastery</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/ph-resources.webp" width="720" height="1480" loading="lazy" alt="Prep Hub Resources: courses shared by other students, searchable by title, subject or topic, sorted by trending or newest.">
+              <figcaption>Shared resources</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/ph-recall.webp" width="720" height="1480" loading="lazy" alt="Prep Hub Recall: spaced repetition, flashcards, weak spots, Study Pulse voice sessions, exam mode and Study Spaces.">
+              <figcaption>Recall</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/ph-flashcards.webp" width="720" height="1480" loading="lazy" alt="Prep Hub flashcard: tap to flip, then mark Again or Good, with a home screen widget on Android.">
+              <figcaption>Flashcards</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/ph-edubot.webp" width="720" height="1480" loading="lazy" alt="EduBot, the AI study partner in Prep Hub, answering a student's question in chat.">
+              <figcaption>EduBot</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/ph-community.webp" width="720" height="1480" loading="lazy" alt="Prep Hub Community feed with shared quizzes and slides, stories and trending slides.">
+              <figcaption>Community</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/ph-profile.webp" width="720" height="1480" loading="lazy" alt="Prep Hub Profile: edit profile, subjects, settings, terms, privacy and light, dark or system appearance.">
+              <figcaption>Profile</figcaption>
+            </figure>
+          </div>
+          <h2 class="gal-h2">NSMQ edition</h2>
+          <p class="gal-sub">Quiz practice for Ghana's National Science &amp; Maths Quiz: Speed Math Arena, Reference Library, past questions, strategy sheets and the media gallery.</p>
+          <div class="rail">
+            <figure class="shot">
+              <img src="/screens/home.webp" width="720" height="1498" loading="lazy" alt="NSMQ edition home hub with links to Speed Math Arena, Reference Library, Strategy Playbook, Past Questions, Media Gallery and Practice Review.">
+              <figcaption>NSMQ home hub</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/question-library.webp" width="720" height="1492" loading="lazy" alt="NSMQ Reference Library topic screen listing Units and Measurement study topics.">
+              <figcaption>Reference Library</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/speed-math-arena.webp" width="720" height="1500" loading="lazy" alt="NSMQ Speed Math Arena question screen showing a timed arithmetic problem and answer controls.">
+              <figcaption>Speed Math Arena</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/breakdown-challenge.webp" width="720" height="1488" loading="lazy" alt="Breakdown Speed Challenge setup screen with question count, pace and difficulty options.">
+              <figcaption>Breakdown Speed Challenge</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/media-gallery.webp" width="720" height="1492" loading="lazy" alt="NSMQ media gallery showing video and photo content.">
+              <figcaption>Media Gallery</figcaption>
+            </figure>
+            <figure class="shot">
+              <img src="/screens/mastery.webp" width="720" height="1492" loading="lazy" alt="NSMQ Mastery screen listing subjects including Physics, Chemistry and Biology.">
+              <figcaption>NSMQ Mastery</figcaption>
+            </figure>
+          </div>
+        </section>
+        <p class="intro">Prep Hub brings learning and quiz activities into one account. Students can work through subject practice, past questions and mastery lessons, then use quiz modes to apply what they have studied. The app also includes competition and community areas. Sign-in is required for the app itself, while this page, the privacy policy and the terms remain readable without an account or JavaScript. The web app button opens the existing app entry route, where the current sign-in flow continues if no session is active.</p>
+        <section class="features" aria-label="App features">
+          <article class="feature">
+            <h2>Upload your slides</h2>
+            <p>Add lecture slides as a PDF, or as scanned pages and photos. Prep Hub reads them and builds a course from your own material, with short daily lessons you unlock a few at a time.</p>
+          </article>
+          <article class="feature">
+            <h2>Gates and active recall</h2>
+            <p>Each lesson ends with a gate: a short set of questions you must pass to move on. Active recall and spaced repetition bring back what you are about to forget, so it stays with you.</p>
+          </article>
+          <article class="feature">
+            <h2>Flashcards and Study Pulse</h2>
+            <p>Flashcards are made from the key ideas in your course. Study Pulse sends short reminders that fit your day, and Weak Spots collects the questions you missed so you can fix them.</p>
+          </article>
+          <article class="feature">
+            <h2>Exam mode and timetable</h2>
+            <p>Practise under exam conditions with timed questions from your course, and plan your revision in a study timetable that follows your lessons.</p>
+          </article>
+          <article class="feature">
+            <h2>Home</h2>
+            <p>Home is the dashboard and starting point for study, game, community and profile areas. It can show your streak, practice activity and accuracy when those records are available.</p>
+          </article>
+          <article class="feature">
+            <h2>Daily Challenge</h2>
+            <p>The morning Daily Challenge uses questions from Biology, Chemistry, Mathematics and Physics. Players buzz and speak answers, and the app records the round result.</p>
+          </article>
+          <article class="feature">
+            <h2>EduBot</h2>
+            <p>EduBot provides AI-generated study responses in chat, including explanations and follow-up turns. Responses are generated from your message and relevant study context sent to configured AI providers.</p>
+          </article>
+          <article class="feature">
+            <h2>Voice Battle setup</h2>
+            <p>Create or join a room and choose from the match options shown in the app. Players gather in the room and confirm readiness before a quiz begins.</p>
+          </article>
+          <article class="feature">
+            <h2>Voice Battle match</h2>
+            <p>During a match, players hear quiz prompts and speak their responses into the device microphone. Recognized answers go to the battle service for scoring and match results.</p>
+          </article>
+          <article class="feature">
+            <h2>Speed Math Arena</h2>
+            <p>Speed Math Arena offers timed mental-maths practice and competitive modes. After a round, players can review their score and related results.</p>
+          </article>
+        </section>
+        <section class="info">
+          <h2>Who it’s for</h2>
+          <p>Prep Hub is for senior high and university students who want to study and practise, including learners preparing for Ghana’s National Science &amp; Maths Quiz (NSMQ). Teachers and families can support students as they study; the account and school profile are set up for individual learners. Activities are available in the app after sign-in, and the tools shown depend on the current account and app configuration.</p>
+          <h2>How we use your Google account</h2>
+          <p>When you choose Google sign-in, Prep Hub receives your Google account name and email, and may receive your profile photo and Google account identifier. Those details are used only to sign you in, operate your account and display your profile in the app. Google account data is not sold.</p>
+        </section>
+      </main>
+      <footer>
+        <span>Contact: <a href="mailto:support@froxlyn.com">support@froxlyn.com</a></span>
+        <nav class="footer-links" aria-label="Footer navigation">
+          <a href="/privacy">Privacy Policy</a>
+          <a href="/terms">Terms of Service</a>
+        </nav>
+      </footer>
+    </div>
+
+    <script>
+      (function () {
+        var q = document.getElementById("q"), go = document.getElementById("go"), f = document.getElementById("ask");
+        if (!q) return;
+        var sync = function () { go.disabled = !q.value.trim(); q.style.height = "auto"; q.style.height = Math.min(220, q.scrollHeight) + "px"; };
+        q.addEventListener("input", sync);
+        q.addEventListener("keydown", function (e) { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); if (!go.disabled) f.requestSubmit(); } });
+        document.querySelectorAll(".chip").forEach(function (c) { c.addEventListener("click", function () { q.value = c.textContent; sync(); q.focus(); }); });
+        f.addEventListener("submit", function (e) {
+          e.preventDefault();
+          var text = q.value.trim();
+          if (!text) return;
+          // Kept on this device until sign-in is done; the app then opens EduBot and sends it.
+          try { localStorage.setItem("ph_pending_msg", JSON.stringify({ text: text.slice(0, 2000), at: Date.now() })); } catch (err) {}
+          window.location.href = APP ? APP + "/landing.html#ask=" + encodeURIComponent(text.slice(0, 2000)) : "/app";
+        });
+      })();
+    </script>
+      <script src="/favspin.js" defer></script>
+  </body>
+</html>
