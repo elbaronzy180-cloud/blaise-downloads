@@ -1,0 +1,4 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Blaise</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;display:grid;place-items:center;height:100vh;margin:0;text-align:center;color:#1a1a1a}button{font:inherit;padding:9px 20px;border:0;border-radius:10px;background:#1a1a1a;color:#fff;cursor:pointer}</style>
+<div><h2>No connection</h2><p>Blaise needs the internet the first time it opens.</p><button id="again">Try again</button></div>
+<script>document.getElementById('again').onclick=()=>{const to=new URLSearchParams(location.search).get('to');if(/^https?:/.test(to||''))location.href=to};</script></html>
