@@ -1,2 +1,4 @@
 node_modules/
 dist/
+# the built screens keep their fonts and pictures in folders with this name
+!app/**/node_modules/
