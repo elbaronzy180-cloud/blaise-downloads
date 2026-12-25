@@ -33,6 +33,10 @@ jobs:
           cp dist/Blaise-Setup.exe dist/Blaise-Setup-test.exe
           gh release view blaise-test >/dev/null 2>&1 || gh release create blaise-test --prerelease --title "Blaise test build" --notes "Not for everyone: a build being checked before release."
           gh release upload blaise-test dist/Blaise-Setup-test.exe --clobber
+      - name: Update over today's version
+        if: github.ref != 'refs/heads/main'
+        shell: powershell
+        run: ./update-check.ps1
       - name: Screenshots of the installer
         if: github.ref != 'refs/heads/main'
         shell: powershell

@@ -9,6 +9,10 @@ function Shot($name) {
 }
 $shell = New-Object -ComObject WScript.Shell
 function Enter { $null = $shell.AppActivate('Blaise Setup'); Start-Sleep 1; $shell.SendKeys('{ENTER}') }
+# a clean machine again
+Get-Process Blaise -ErrorAction SilentlyContinue | Stop-Process -Force
+Get-ChildItem (Join-Path $env:LOCALAPPDATA 'Programs') -Recurse -Filter 'Uninstall Blaise.exe' | ForEach-Object { Start-Process $_.FullName -ArgumentList '/S' -Wait }
+Start-Sleep 10
 Start-Process dist/Blaise-Setup.exe; Start-Sleep 15; Shot '1-welcome'
 Enter; Start-Sleep 4; Shot '2-choose'
 Enter; Start-Sleep 2; Shot '3-installing'
