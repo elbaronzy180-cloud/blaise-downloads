@@ -27,7 +27,8 @@
       "app/**"
     ],
     "directories": {
-      "output": "dist"
+      "output": "dist",
+      "buildResources": "installer"
     },
     "win": {
       "icon": "icon.png",
@@ -50,6 +51,26 @@
     "publish": {
       "provider": "generic",
       "url": "https://github.com/elbaronzy180-cloud/blaise-downloads/releases/download/prephub/"
+    },
+    "protocols": [
+      {
+        "name": "Prep Hub",
+        "schemes": [
+          "nsmqprephub"
+        ]
+      }
+    ],
+    "appx": {
+      "identityName": "Froxlyn.PrepHub",
+      "publisher": "CN=C3CAF0B6-A9A8-4E84-95C0-53079584C431",
+      "publisherDisplayName": "Froxlyn",
+      "applicationId": "PrepHub",
+      "displayName": "Prep Hub",
+      "languages": [
+        "en-US"
+      ],
+      "backgroundColor": "transparent",
+      "artifactName": "PrepHub-Store.${ext}"
     }
   }
 }

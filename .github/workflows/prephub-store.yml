@@ -1,0 +1,40 @@
+name: Prep Hub Store package
+
+on:
+  push:
+    branches: [claude/prephub-store]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - run: git config --global core.longpaths true
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build the Store package
+        shell: bash
+        working-directory: prephub
+        run: |
+          npm install
+          test -s app/index.html
+          npm version 1.3.${{ github.run_number }} --no-git-tag-version --allow-same-version
+          npx electron-builder --win appx --publish never
+      - name: Check it installs and opens
+        shell: pwsh
+        run: ./.github/prephub-store-test.ps1
+      - name: Put it where it can be downloaded
+        shell: bash
+        working-directory: prephub/dist
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh release view prephub-store >/dev/null 2>&1 || gh release create prephub-store --title "Prep Hub package for the Microsoft Store" --notes "Upload this file in Partner Center. It is not for installing directly." --latest=false --target "$GITHUB_SHA"
+          gh release upload prephub-store PrepHub-Store.appx --clobber

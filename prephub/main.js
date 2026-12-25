@@ -57,6 +57,6 @@ else {
     session.defaultSession.setPermissionRequestHandler((_wc, permission, done) => done(["media", "clipboard-sanitized-write", "fullscreen"].includes(permission)));
     open(linkIn(process.argv));
     // a newer version is downloaded in the background and installed when the app is next closed
-    if (app.isPackaged) { const check = () => autoUpdater.checkForUpdatesAndNotify().catch((e) => console.error("[update]", e.message)); void check(); setInterval(check, 6 * 3600_000); }
+    if (app.isPackaged && !process.windowsStore) { // the Microsoft Store updates its own copy const check = () => autoUpdater.checkForUpdatesAndNotify().catch((e) => console.error("[update]", e.message)); void check(); setInterval(check, 6 * 3600_000); }
   });
 }
