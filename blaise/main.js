@@ -44,7 +44,7 @@ autoUpdater.on('error', () => { if (asked) say('failed'); });
 function command(url) {
   if (url.startsWith('blaise://restart-to-update')) { if (ready) autoUpdater.quitAndInstall(true, true); return true; }
   if (!url.startsWith('blaise://check-updates')) return false;
-  if (!app.isPackaged) { say('latest'); return true; }
+  if (!app.isPackaged || process.windowsStore) { say('latest'); return true; } /* the Microsoft Store updates its own copy */
   if (ready) { say('ready'); return true; }
   asked = true; say('checking'); autoUpdater.checkForUpdates().catch(() => say('failed')); return true;
 }
@@ -83,7 +83,7 @@ app.whenReady().then(() => {
   else Menu.setApplicationMenu(null);
   create();
   // A newer window program is fetched quietly and put in place when Blaise is closed. The website itself needs none of this.
-  if (app.isPackaged) { const look = () => autoUpdater.checkForUpdatesAndNotify().catch(() => {}); look(); setInterval(look, 6 * 3600_000); }
+  if (app.isPackaged && !process.windowsStore) { const look = () => autoUpdater.checkForUpdatesAndNotify().catch(() => {}); look(); setInterval(look, 6 * 3600_000); }
   app.on('activate', () => { if (!BrowserWindow.getAllWindows().length) create(); });
 });
 app.on('window-all-closed', () => { if (process.platform !== 'darwin') app.quit(); });

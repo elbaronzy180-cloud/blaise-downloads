@@ -1,0 +1,37 @@
+# The Microsoft Store package. Upload the .msix/.appx from the "blaise-store" release to Partner Center; Microsoft signs it.
+name: Blaise for the Microsoft Store
+on:
+  push:
+    branches: ['claude/**']
+    paths: ['blaise/**', '.github/workflows/store.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: windows-latest
+    defaults:
+      run:
+        working-directory: blaise
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm version "1.2.$GITHUB_RUN_NUMBER" --no-git-tag-version
+      - run: npx electron-builder --win appx --publish never
+      - name: Show what the package says about itself
+        shell: powershell
+        run: |
+          Add-Type -AssemblyName System.IO.Compression.FileSystem
+          $z = [IO.Compression.ZipFile]::OpenRead((Resolve-Path dist/Blaise-Store.appx))
+          $r = New-Object IO.StreamReader($z.GetEntry('AppxManifest.xml').Open())
+          $r.ReadToEnd(); $z.Dispose()
+      - name: Put it where it can be downloaded
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view blaise-store >/dev/null 2>&1 || gh release create blaise-store --prerelease --title "Blaise for the Microsoft Store" --notes "The package to upload to Partner Center. It is not for installing by hand."
+          gh release upload blaise-store dist/Blaise-Store.appx --clobber

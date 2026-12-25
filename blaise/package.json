@@ -70,6 +70,18 @@
       "uninstallerSidebar": "build/uninstallerSidebar.bmp",
       "installerHeader": "build/installerHeader.bmp",
       "include": "build/installer.nsh"
+    },
+    "appx": {
+      "identityName": "Froxlyn.BlaisebyFroxlyn",
+      "publisher": "CN=C3CAF0B6-A9A8-4E84-95C0-53079584C431",
+      "publisherDisplayName": "Froxlyn",
+      "applicationId": "Blaise",
+      "displayName": "Blaise by Froxlyn",
+      "backgroundColor": "transparent",
+      "languages": [
+        "en-US"
+      ],
+      "artifactName": "Blaise-Store.${ext}"
     }
   },
   "dependencies": {
