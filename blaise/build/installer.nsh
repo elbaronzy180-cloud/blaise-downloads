@@ -47,6 +47,7 @@ Var StartBox
   ; the two ticks on the last screen: open Blaise (below, from the template) and a desktop shortcut
   !define MUI_FINISHPAGE_TITLE "Blaise is ready"
   !define MUI_FINISHPAGE_TEXT "Blaise is installed.$\r$\n$\r$\nTo keep it on your taskbar: once it is open, right-click its icon there and choose Pin to taskbar."
+  !define MUI_FINISHPAGE_RUN_TEXT "Open Blaise"
   !define MUI_FINISHPAGE_SHOWREADME ""
   !define MUI_FINISHPAGE_SHOWREADME_TEXT "Add a shortcut to the desktop"
   !define MUI_FINISHPAGE_SHOWREADME_FUNCTION DesktopShortcut
