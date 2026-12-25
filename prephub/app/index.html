@@ -9,7 +9,7 @@
       try {
         var st = localStorage.getItem("ph_app_dark");
         var dark = st === null ? window.matchMedia("(prefers-color-scheme: dark)").matches : st === "1";
-        var bg = dark ? "#0A1220" : "#FFFFFF";
+        var bg = dark ? "#191919" : "#FFFFFF";
         document.getElementById("theme-color").setAttribute("content", bg);
         document.documentElement.style.backgroundColor = bg;
         document.documentElement.style.colorScheme = dark ? "dark" : "light";
@@ -68,15 +68,22 @@
     <title>Prep Hub</title>
 
     <!-- Favicon & touch icons -->
-        <link rel="icon" type="image/png" href="/icon-192.png" />
-        <link rel="alternate icon" type="image/png" href="/icon-192.png" />
-        <link rel="shortcut icon" type="image/png" href="/icon-192.png" />
+        <link rel="icon" type="image/png" href="/favicon-round.png" />
+        <link rel="alternate icon" type="image/png" href="/favicon-round.png" />
+        <link rel="shortcut icon" type="image/png" href="/favicon-round.png" />
         <link rel="apple-touch-icon" href="/icon-192.png" />
         <link rel="apple-touch-icon" sizes="192x192" href="/icon-192.png" />
         <link rel="apple-touch-icon" sizes="512x512" href="/icon-512.png" />
 
     <!-- Web App Manifest -->
     <link rel="manifest" href="/manifest.json" />
+    <script>
+      // Windows computers get the real app: without a manifest the browser shows no install button of its own.
+      if (/Windows NT/.test(navigator.userAgent) && !/Mobile|Android/i.test(navigator.userAgent)) {
+        var m = document.querySelector('link[rel="manifest"]'); if (m) m.parentNode.removeChild(m);
+        window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); });
+      }
+    </script>
 
     <!-- Sitemap -->
     <link rel="sitemap" type="application/xml" href="/sitemap.xml" />
@@ -394,7 +401,7 @@
         overscroll-behavior: none;
       }
       @media (prefers-color-scheme: dark) {
-        body { background-color: #0A1220; color: #e8e8e8; }
+        body { background-color: #191919; color: #e8e8e8; }
       }
       #root {
         display: flex;
@@ -406,7 +413,7 @@
       @media (display-mode: standalone), (display-mode: fullscreen) {
         html, body { background-color: #ffffff; }
       }
-      @media (display-mode: standalone) and (prefers-color-scheme: dark) { html, body { background-color: #0A1220; } }
+      @media (display-mode: standalone) and (prefers-color-scheme: dark) { html, body { background-color: #191919; } }
 
       /* ── RN Web scroll container improvements ────────────────────────────── */
       /* React Native Web renders ScrollView as a div with overflow:auto.
@@ -469,6 +476,6 @@
     </noscript>
     <div id="root"></div>
     <!-- Expo / React bundle is injected here by the Metro bundler at build time. -->
-  <script src="/favspin.js" defer></script><script src="/_expo/static/js/web/__expo-metro-runtime-0c48b0beee2d3ce6030b475fcc5b1846.js" defer></script><script src="/_expo/static/js/web/__common-882e6e9f19fc0425e23e7338334994a6.js" defer></script><script src="/_expo/static/js/web/index-d07c42ec2ea1568a17ee8b2dfa0ef0b6.js" defer></script>
+  <script src="/favspin.js" defer></script><script src="/_expo/static/js/web/__expo-metro-runtime-0c48b0beee2d3ce6030b475fcc5b1846.js" defer></script><script src="/_expo/static/js/web/__common-50c0a87b11362540ffd38cb8c00422c2.js" defer></script><script src="/_expo/static/js/web/index-742df8ac885d78a3ff6580937cfe1391.js" defer></script>
 </body>
 </html>

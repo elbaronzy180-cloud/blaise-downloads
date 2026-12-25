@@ -1,14 +1,26 @@
 // Prep Hub for Windows. The screens come from the installer and are shown under the app's own web address, so sign-in and the server treat it as Prep Hub.
-const { app, BrowserWindow, Menu, net, protocol, session, shell } = require("electron");
+const { app, BrowserWindow, Menu, nativeTheme, net, protocol, session, shell } = require("electron");
 const path = require("path");
 const { autoUpdater } = require("electron-updater");
 const { makeHandler, APP_HOST } = require("./offline");
 
 const SIGN_IN = /^https:\/\/(accounts\.google\.com|[a-z0-9-]+\.firebaseapp\.com)\//;
 let win = null;
+// The window bar takes the app's own colour. The page announces it (its theme colour follows light or dark).
+const BAR_H = 41; // the height of the app's top bar
+const darkPc = () => nativeTheme.shouldUseDarkColors;
+const overlay = (color) => {
+  const n = parseInt(color.slice(1, 7), 16), light = ((n >> 16) & 255) * 0.3 + ((n >> 8) & 255) * 0.59 + (n & 255) * 0.11 > 140;
+  return { color, symbolColor: light ? "#191919" : "#f2f2f2", height: BAR_H };
+};
+// The page fills the whole window, so it says which parts the window is dragged by.
+const DRAG = `[data-dz="bar"]{-webkit-app-region:drag;padding-right:calc(100vw - env(titlebar-area-width, 100vw) + 10px)!important}
+[data-dz="bar"] [role="button"]{-webkit-app-region:no-drag}
+body::before{content:"";position:fixed;top:0;left:0;width:env(titlebar-area-width, 100%);height:6px;z-index:2147483647;-webkit-app-region:drag}`;
 
 function open() {
-  win = new BrowserWindow({ width: 1200, height: 800, minWidth: 380, minHeight: 600, backgroundColor: "#ffffff", icon: path.join(__dirname, "icon.png"), title: "Prep Hub", webPreferences: { contextIsolation: true, sandbox: true } });
+  const first = darkPc() ? "#191919" : "#ffffff";
+  win = new BrowserWindow({ width: 1200, height: 800, minWidth: 380, minHeight: 600, backgroundColor: first, titleBarStyle: "hidden", titleBarOverlay: overlay(first), icon: path.join(__dirname, "icon.png"), title: "Prep Hub", webPreferences: { contextIsolation: true, sandbox: true } });
   win.webContents.setWindowOpenHandler(({ url }) => {
     if (SIGN_IN.test(url) || url === "about:blank") return { action: "allow" };
     if (/^(https?|mailto|tel):/i.test(url)) void shell.openExternal(url);
@@ -19,6 +31,10 @@ function open() {
     event.preventDefault();
     if (/^(https?|mailto|tel):/i.test(url)) void shell.openExternal(url);
   });
+  win.webContents.on("did-change-theme-color", (_e, color) => {
+    if (/^#[0-9a-f]{6}/i.test(color || "")) { win.setTitleBarOverlay(overlay(color)); win.setBackgroundColor(color); }
+  });
+  win.webContents.on("did-finish-load", () => { if (new URL(win.webContents.getURL()).hostname === APP_HOST) void win.webContents.insertCSS(DRAG); });
   win.on("closed", () => { win = null; });
   void win.loadURL(`https://${APP_HOST}/`);
 }

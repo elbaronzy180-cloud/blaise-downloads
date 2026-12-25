@@ -5,6 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <title>Install EduBot</title>
 <link rel="manifest" href="/manifest-edubot.json" />
+<script>
+  // Windows computers get the real app: without a manifest the browser shows no install button of its own.
+  if (/Windows NT/.test(navigator.userAgent) && !/Mobile|Android/i.test(navigator.userAgent)) {
+    var m = document.querySelector('link[rel="manifest"]'); if (m) m.parentNode.removeChild(m);
+    window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); });
+  }
+</script>
 <link rel="icon" href="/edubot-icon-192.png" />
 <link rel="apple-touch-icon" href="/edubot-icon-180.png" />
 <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -33,13 +40,20 @@
 <script>
   var standalone = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches) || window.navigator.standalone === true;
   if (standalone) { location.replace("/v2/edubot"); }
+  var windows = /Windows NT/.test(navigator.userAgent) && !/Electron|Mobile/i.test(navigator.userAgent);
   var ua = navigator.userAgent.toLowerCase(), ios = /iphone|ipad|ipod/.test(ua), deferred = null;
   var btn = document.getElementById("install");
   if (ios) document.getElementById("ios").className = "";
   window.addEventListener("beforeinstallprompt", function (e) { e.preventDefault(); deferred = e; btn.className = ""; document.getElementById("other").className = "hide"; });
   window.addEventListener("appinstalled", function () { try { localStorage.setItem("ph_edubot_installed", "1"); } catch (e) {} location.replace("/v2/edubot"); });
   btn.addEventListener("click", function () { if (!deferred) return; deferred.prompt(); deferred.userChoice.then(function () { deferred = null; btn.className = "hide"; }); });
-  if (!ios) setTimeout(function () { if (!deferred) document.getElementById("other").className = ""; }, 1500);
+  if (!ios && !windows) setTimeout(function () { if (!deferred) document.getElementById("other").className = ""; }, 1500);
+  if (windows) {
+    document.querySelector("h1").textContent = "Prep Hub for Windows";
+    document.querySelector("main p").textContent = "EduBot and everything else in its own window, with automatic updates.";
+    btn.textContent = "Download for Windows"; btn.className = "";
+    btn.addEventListener("click", function () { location.href = "https://github.com/elbaronzy180-cloud/blaise-downloads/releases/download/prephub/PrepHub-Setup.exe"; });
+  }
 </script>
 </body>
 </html>
