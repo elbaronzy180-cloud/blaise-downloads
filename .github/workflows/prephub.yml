@@ -31,7 +31,17 @@ jobs:
           test -s app/index.html
           npm version 1.2.${{ github.run_number }} --no-git-tag-version --allow-same-version
           npx electron-builder --win nsis --publish never
+      - name: Test the installer on this machine
+        shell: pwsh
+        run: ./.github/prephub-installer-test.ps1
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: installer-shots
+          path: installer-shots
       - name: Publish the prephub release
+        # only the release branch publishes; a test branch builds and tests
+        if: github.ref == 'refs/heads/claude/gracious-lovelace-b8uowf'
         shell: bash
         working-directory: prephub/dist
         env:

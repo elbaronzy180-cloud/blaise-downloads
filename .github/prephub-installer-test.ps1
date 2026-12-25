@@ -1,0 +1,50 @@
+# Proves on a real Windows machine that (1) the new installer updates the published app silently without
+# touching the person's choices, and (2) its pages work and the extras do what they say.
+$ErrorActionPreference = 'Stop'
+Add-Type -AssemblyName System.Windows.Forms, System.Drawing
+$new = Resolve-Path 'prephub/dist/PrepHub-Setup.exe'
+$shots = New-Item -ItemType Directory -Force 'installer-shots'
+$desktop = Join-Path ([Environment]::GetFolderPath('Desktop')) 'Prep Hub.lnk'
+$menu = Join-Path ([Environment]::GetFolderPath('Programs')) 'Prep Hub.lnk'
+$run = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run'
+function Check($name, $ok) { if (-not $ok) { throw "FAILED: $name" }; Write-Host "ok   $name" }
+function Entry { Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\*' | Where-Object { $_.DisplayName -like 'Prep Hub*' } | Select-Object -First 1 }
+function Silent($file, $arguments) { $p = Start-Process $file -ArgumentList $arguments -PassThru -Wait; Start-Sleep 5; return $p.ExitCode }
+function Quit { Get-Process 'Prep Hub' -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 3 }
+function Gone { $u = (Entry).UninstallString; if ($u) { $exe = ($u -split '"')[1]; Start-Process $exe -ArgumentList '/currentuser','/S' -Wait; Start-Sleep 8 } }
+
+Invoke-WebRequest 'https://github.com/elbaronzy180-cloud/blaise-downloads/releases/download/prephub/PrepHub-Setup.exe' -OutFile old.exe
+Check 'published version installs' ((Silent (Resolve-Path old.exe) '/S') -eq 0)
+Quit
+$before = (Entry).DisplayVersion
+$where = Split-Path (((Entry).UninstallString -split '"')[1])
+Remove-Item $desktop -ErrorAction SilentlyContinue   # the person removed their desktop shortcut
+Check 'silent update runs' ((Silent $new '/S','--updated') -eq 0)
+Quit
+Check "updated from $before to $((Entry).DisplayVersion)" ((Entry).DisplayVersion -ne $before)
+Check 'stays in the same folder' (Test-Path (Join-Path $where 'Prep Hub.exe'))
+Check 'removed desktop shortcut stays removed' (-not (Test-Path $desktop))
+Check 'Start menu shortcut kept' (Test-Path $menu)
+Check 'update did not add start-with-Windows' (-not (Get-ItemProperty $run).PrepHub)
+Gone
+Check 'uninstalls' (-not (Test-Path (Join-Path $where 'Prep Hub.exe')))
+
+$shell = New-Object -ComObject WScript.Shell
+function Shot($n) { $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height; $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size); $bmp.Save("$shots\$n.png"); $g.Dispose(); $bmp.Dispose() }
+function Keys($k) { $null = $shell.AppActivate('Prep Hub Setup'); Start-Sleep 1; [System.Windows.Forms.SendKeys]::SendWait($k); Start-Sleep 1 }
+$p = Start-Process $new -PassThru
+Start-Sleep 12; $null = $shell.AppActivate('Prep Hub Setup'); Start-Sleep 1; Shot '1-welcome'
+Keys '{ENTER}'; Start-Sleep 3; Shot '2-extras'
+# first box (desktop) off, fourth box (start with Windows) on
+Keys ' '; Keys '{TAB}{TAB}{TAB}'; Keys ' '; Shot '2-extras-changed'
+Keys '{ENTER}'; Start-Sleep 2; Shot '3-installing'
+Start-Sleep 40; $null = $shell.AppActivate('Prep Hub Setup'); Start-Sleep 1; Shot '4-finish'
+Keys '{ENTER}'; Start-Sleep 12; Shot '5-app-open'
+Check 'app is installed' (Test-Path (Join-Path $where 'Prep Hub.exe'))
+Check 'app opens from the last page' ([bool](Get-Process 'Prep Hub' -ErrorAction SilentlyContinue))
+Check 'no desktop shortcut when unticked' (-not (Test-Path $desktop))
+Check 'starts with Windows when ticked' ([bool](Get-ItemProperty $run).PrepHub)
+Check 'app links registered' (Test-Path 'HKCU:\Software\Classes\nsmqprephub\shell\open\command')
+Quit
+Gone
+Check 'uninstall removes the startup entry' (-not (Get-ItemProperty $run).PrepHub)

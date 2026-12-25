@@ -34,10 +34,18 @@
       "target": "nsis"
     },
     "nsis": {
-      "oneClick": true,
+      "oneClick": false,
       "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": false,
       "createDesktopShortcut": true,
-      "artifactName": "PrepHub-Setup.${ext}"
+      "createStartMenuShortcut": true,
+      "runAfterFinish": true,
+      "artifactName": "PrepHub-Setup.${ext}",
+      "installerSidebar": "installer/sidebar.bmp",
+      "uninstallerSidebar": "installer/sidebar.bmp",
+      "installerHeader": "installer/header.bmp",
+      "include": "installer/installer.nsh"
     },
     "publish": {
       "provider": "generic",
