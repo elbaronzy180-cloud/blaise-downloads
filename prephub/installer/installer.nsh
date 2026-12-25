@@ -105,6 +105,18 @@
   FunctionEnd
   Function keepNothing
   FunctionEnd
+  !define MUI_FINISHPAGE_TITLE "Prep Hub is ready"
+  !define MUI_FINISHPAGE_TEXT 'To keep it on your taskbar, right-click the Prep Hub icon there and choose "Pin to taskbar".'
+  !define MUI_FINISHPAGE_RUN
+  !define MUI_FINISHPAGE_RUN_TEXT "Open Prep Hub now"
+  !define MUI_FINISHPAGE_RUN_FUNCTION StartApp
+  !define MUI_FINISHPAGE_SHOWREADME ""
+  !define MUI_FINISHPAGE_SHOWREADME_TEXT "Keep a shortcut on the desktop"
+  !define MUI_FINISHPAGE_SHOWREADME_FUNCTION keepNothing
+  !define MUI_PAGE_CUSTOMFUNCTION_SHOW finishShow
+  !define MUI_PAGE_CUSTOMFUNCTION_LEAVE finishLeave
+  !insertmacro MUI_PAGE_FINISH
+  ; written after the page, which is what declares its checkbox
   ; the desktop box starts the way the person left it on the extras page
   Function finishShow
     ${If} $WantDesktop == "0"
@@ -121,18 +133,6 @@
       Delete "$newDesktopLink"
     ${EndIf}
   FunctionEnd
-
-  !define MUI_FINISHPAGE_TITLE "Prep Hub is ready"
-  !define MUI_FINISHPAGE_TEXT 'To keep it on your taskbar, right-click the Prep Hub icon there and choose "Pin to taskbar".'
-  !define MUI_FINISHPAGE_RUN
-  !define MUI_FINISHPAGE_RUN_TEXT "Open Prep Hub now"
-  !define MUI_FINISHPAGE_RUN_FUNCTION StartApp
-  !define MUI_FINISHPAGE_SHOWREADME ""
-  !define MUI_FINISHPAGE_SHOWREADME_TEXT "Keep a shortcut on the desktop"
-  !define MUI_FINISHPAGE_SHOWREADME_FUNCTION keepNothing
-  !define MUI_PAGE_CUSTOMFUNCTION_SHOW finishShow
-  !define MUI_PAGE_CUSTOMFUNCTION_LEAVE finishLeave
-  !insertmacro MUI_PAGE_FINISH
 !macroend
 
 !macro customUnInstall
