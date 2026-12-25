@@ -25,7 +25,7 @@ Check "updated from $before to $((Entry).DisplayVersion)" ((Entry).DisplayVersio
 Check 'stays in the same folder' (Test-Path (Join-Path $where 'Prep Hub.exe'))
 Check 'removed desktop shortcut stays removed' (-not (Test-Path $desktop))
 Check 'Start menu shortcut kept' (Test-Path $menu)
-Check 'update did not add start-with-Windows' (-not (Get-ItemProperty $run).PrepHub)
+Check 'update did not add start-with-Windows' (-not (Get-ItemProperty $run -ErrorAction SilentlyContinue).PrepHub)
 Gone
 Check 'uninstalls' (-not (Test-Path (Join-Path $where 'Prep Hub.exe')))
 
@@ -43,8 +43,8 @@ Keys '{ENTER}'; Start-Sleep 12; Shot '5-app-open'
 Check 'app is installed' (Test-Path (Join-Path $where 'Prep Hub.exe'))
 Check 'app opens from the last page' ([bool](Get-Process 'Prep Hub' -ErrorAction SilentlyContinue))
 Check 'no desktop shortcut when unticked' (-not (Test-Path $desktop))
-Check 'starts with Windows when ticked' ([bool](Get-ItemProperty $run).PrepHub)
+Check 'starts with Windows when ticked' ([bool](Get-ItemProperty $run -ErrorAction SilentlyContinue).PrepHub)
 Check 'app links registered' (Test-Path 'HKCU:\Software\Classes\nsmqprephub\shell\open\command')
 Quit
 Gone
-Check 'uninstall removes the startup entry' (-not (Get-ItemProperty $run).PrepHub)
+Check 'uninstall removes the startup entry' (-not (Get-ItemProperty $run -ErrorAction SilentlyContinue).PrepHub)
