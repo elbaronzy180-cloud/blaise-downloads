@@ -2,7 +2,7 @@
 name: Blaise for Windows
 on:
   push:
-    branches: [main]
+    branches: [main, 'claude/**']
     paths: ['blaise/**', '.github/workflows/blaise.yml']
   workflow_dispatch:
 permissions:
@@ -22,9 +22,28 @@ jobs:
           node-version: 22
       - run: npm ci
       # Each build is newer than the last, which is what makes installed copies take it.
-      - run: npm version "1.0.$GITHUB_RUN_NUMBER" --no-git-tag-version
+      - run: npm version "1.1.$GITHUB_RUN_NUMBER" --no-git-tag-version
       - run: npx electron-builder --win --publish never
+      # A branch builds a test copy only: installed copies never see it.
+      - name: Test copy
+        if: github.ref != 'refs/heads/main'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp dist/Blaise-Setup.exe dist/Blaise-Setup-test.exe
+          gh release view blaise-test >/dev/null 2>&1 || gh release create blaise-test --prerelease --title "Blaise test build" --notes "Not for everyone: a build being checked before release."
+          gh release upload blaise-test dist/Blaise-Setup-test.exe --clobber
+      - name: Screenshots of the installer
+        if: github.ref != 'refs/heads/main'
+        shell: powershell
+        run: ./screens.ps1
+      - uses: actions/upload-artifact@v4
+        if: github.ref != 'refs/heads/main'
+        with:
+          name: installer-screens
+          path: blaise/screens/*.png
       - name: Publish
+        if: github.ref == 'refs/heads/main'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |

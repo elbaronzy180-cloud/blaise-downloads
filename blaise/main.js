@@ -1,6 +1,6 @@
 // Blaise for computers: your own website in its own window, so every website update reaches it at once.
 // The installer holds only this file, an icon and the offline page. blaise:// links open the matching screen.
-const { app, BrowserWindow, Menu, session, shell } = require('electron');
+const { app, BrowserWindow, Menu, nativeTheme, session, shell } = require('electron');
 const path = require('node:path');
 const { autoUpdater } = require('electron-updater');
 
@@ -23,13 +23,30 @@ else {
   app.on('open-url', (e, url) => { e.preventDefault(); if (win) open(routeOf(url)); else pending = routeOf(url); });
 }
 
+// The title bar takes the page's own colour, so the window looks like one piece. Only the three window buttons sit
+// on top of it; a strip the same height under them is where the window is dragged from.
+const BAR = 34;
+const frame = process.platform === 'win32';
+const inkFor = (hex) => { const n = parseInt(hex.slice(1), 16); return ((n >> 16) * 299 + ((n >> 8) & 255) * 587 + (n & 255) * 114) / 1000 > 140 ? '#1a1a1a' : '#f2f2f2'; };
+const overlay = (hex) => ({ color: hex, symbolColor: inkFor(hex), height: BAR });
+const STRIP = `body{box-sizing:border-box;padding-top:${BAR}px}body::before{content:"";position:fixed;top:0;left:0;right:0;height:${BAR}px;-webkit-app-region:drag;z-index:2147483646}`;
+function paint(hex) { if (!frame || !win || !/^#[0-9a-fA-F]{6}$/.test(hex || '')) return; try { win.setTitleBarOverlay(overlay(hex)); win.setBackgroundColor(hex); } catch {} }
+
 function create() {
   win = new BrowserWindow({
-    width: 1240, height: 820, minWidth: 380, minHeight: 560, title: 'Blaise', backgroundColor: '#ffffff', show: false, autoHideMenuBar: true,
-    icon: path.join(__dirname, 'icon.png'), titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : 'default',
+    width: 1240, height: 820, minWidth: 380, minHeight: 560, title: 'Blaise', backgroundColor: nativeTheme.shouldUseDarkColors ? '#1a1a1a' : '#ffffff', show: false, autoHideMenuBar: true,
+    icon: path.join(__dirname, 'icon.png'), titleBarStyle: process.platform === 'darwin' ? 'hiddenInset' : frame ? 'hidden' : 'default', ...(frame ? { titleBarOverlay: overlay(nativeTheme.shouldUseDarkColors ? '#1a1a1a' : '#ffffff') } : {}),
     webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: true },
   });
   win.once('ready-to-show', () => win.show());
+  if (frame) {
+    win.webContents.on('dom-ready', () => {
+      win.webContents.insertCSS(STRIP).catch(() => {});
+      win.webContents.executeJavaScript("(document.querySelector('meta[name=theme-color]')||{}).content || getComputedStyle(document.body).backgroundColor", true)
+        .then((c) => { const m = /^rgb\((\d+), (\d+), (\d+)\)$/.exec(c || ''); paint(m ? '#' + m.slice(1).map((v) => (+v).toString(16).padStart(2, '0')).join('') : c); }).catch(() => {});
+    });
+    win.webContents.on('did-change-theme-color', (_e, color) => paint(color));
+  }
   // Links elsewhere open in the browser, not inside Blaise.
   const outside = (url) => { if (/^https?:|^mailto:/.test(url)) shell.openExternal(url); };
   win.webContents.setWindowOpenHandler(({ url }) => { outside(url); return { action: 'deny' }; });

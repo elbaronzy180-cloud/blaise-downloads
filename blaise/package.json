@@ -58,7 +58,19 @@
         "provider": "generic",
         "url": "https://github.com/elbaronzy180-cloud/blaise-downloads/releases/download/blaise/"
       }
-    ]
+    ],
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": false,
+      "createDesktopShortcut": false,
+      "runAfterFinish": true,
+      "installerSidebar": "build/installerSidebar.bmp",
+      "uninstallerSidebar": "build/uninstallerSidebar.bmp",
+      "installerHeader": "build/installerHeader.bmp",
+      "include": "build/installer.nsh"
+    }
   },
   "dependencies": {
     "electron-updater": "^6.6.0"
