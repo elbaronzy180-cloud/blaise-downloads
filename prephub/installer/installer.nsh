@@ -37,13 +37,13 @@
     !insertmacro MUI_HEADER_TEXT "Choose extras" "Pick what you want set up with Prep Hub."
     nsDialogs::Create 1018
     Pop $0
-    ${NSD_CreateCheckbox} 14u 8u 90% 12u "Create a desktop shortcut"
+    ${NSD_CreateCheckbox} 14u 8u 90% 12u "Create a &desktop shortcut"
     Pop $BoxDesktop
-    ${NSD_CreateCheckbox} 14u 26u 90% 12u "Add Prep Hub to the Start menu"
+    ${NSD_CreateCheckbox} 14u 26u 90% 12u "Add Prep Hub to the Start &menu"
     Pop $BoxMenu
     ${NSD_CreateCheckbox} 14u 44u 90% 12u "Open Prep Hub links in the app"
     Pop $BoxLinks
-    ${NSD_CreateCheckbox} 14u 62u 90% 12u "Start Prep Hub when Windows starts"
+    ${NSD_CreateCheckbox} 14u 62u 90% 12u "Start Prep Hub &when Windows starts"
     Pop $BoxStartup
     ${If} $WantDesktop != "0"
       ${NSD_Check} $BoxDesktop
@@ -106,7 +106,7 @@
   Function keepNothing
   FunctionEnd
   !define MUI_FINISHPAGE_TITLE "Prep Hub is ready"
-  !define MUI_FINISHPAGE_TEXT 'To keep it on your taskbar, right-click the Prep Hub icon there and choose "Pin to taskbar".'
+  !define MUI_FINISHPAGE_TEXT "To keep it on your taskbar, right-click the Prep Hub icon there and choose $\"Pin to taskbar$\"."
   !define MUI_FINISHPAGE_RUN
   !define MUI_FINISHPAGE_RUN_TEXT "Open Prep Hub now"
   !define MUI_FINISHPAGE_RUN_FUNCTION StartApp

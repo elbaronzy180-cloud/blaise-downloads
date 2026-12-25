@@ -35,11 +35,12 @@ function Keys($k) { $null = $shell.AppActivate('Prep Hub Setup'); Start-Sleep 1;
 $p = Start-Process $new -PassThru
 Start-Sleep 12; $null = $shell.AppActivate('Prep Hub Setup'); Start-Sleep 1; Shot '1-welcome'
 Keys '{ENTER}'; Start-Sleep 3; Shot '2-extras'
-# first box (desktop) off, fourth box (start with Windows) on
-Keys ' '; Keys '{TAB}{TAB}{TAB}'; Keys ' '; Shot '2-extras-changed'
+# the desktop box off and the start-with-Windows box on, by their keyboard letters
+Keys '%d'; Keys '%w'; Shot '2-extras-changed'
 Keys '{ENTER}'; Start-Sleep 2; Shot '3-installing'
 Start-Sleep 40; $null = $shell.AppActivate('Prep Hub Setup'); Start-Sleep 1; Shot '4-finish'
 Keys '{ENTER}'; Start-Sleep 12; Shot '5-app-open'
+$where = Split-Path (((Entry).UninstallString -split '"')[1])   # a new install picks its own folder
 Check 'app is installed' (Test-Path (Join-Path $where 'Prep Hub.exe'))
 Check 'app opens from the last page' ([bool](Get-Process 'Prep Hub' -ErrorAction SilentlyContinue))
 Check 'no desktop shortcut when unticked' (-not (Test-Path $desktop))
