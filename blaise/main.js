@@ -32,6 +32,23 @@ const overlay = (hex) => ({ color: hex, symbolColor: inkFor(hex), height: BAR })
 const STRIP = `body{box-sizing:border-box;padding-top:${BAR}px}body::before{content:"";position:fixed;top:0;left:0;right:0;height:${BAR}px;-webkit-app-region:drag;z-index:2147483646}`;
 function paint(hex) { if (!frame || !win || !/^#[0-9a-fA-F]{6}$/.test(hex || '')) return; try { win.setTitleBarOverlay(overlay(hex)); win.setBackgroundColor(hex); } catch {} }
 
+// "Check for updates" in the page asks with a blaise://check-updates link and is told how it goes. A found update
+// downloads by itself; choosing Restart (blaise://restart-to-update) puts it in place at once.
+let ready = false, asked = false;
+const say = (state, extra = {}) => { if (win) win.webContents.executeJavaScript(`window.dispatchEvent(new CustomEvent('blz-update',{detail:${JSON.stringify({ state, version: app.getVersion(), ...extra })}}))`, true).catch(() => {}); };
+autoUpdater.on('update-available', (i) => say('downloading', { percent: 0, next: i.version }));
+autoUpdater.on('download-progress', (p) => say('downloading', { percent: Math.round(p.percent) }));
+autoUpdater.on('update-downloaded', (i) => { ready = true; say('ready', { next: i.version }); });
+autoUpdater.on('update-not-available', () => { if (asked) say('latest'); });
+autoUpdater.on('error', () => { if (asked) say('failed'); });
+function command(url) {
+  if (url.startsWith('blaise://restart-to-update')) { if (ready) autoUpdater.quitAndInstall(true, true); return true; }
+  if (!url.startsWith('blaise://check-updates')) return false;
+  if (!app.isPackaged) { say('latest'); return true; }
+  if (ready) { say('ready'); return true; }
+  asked = true; say('checking'); autoUpdater.checkForUpdates().catch(() => say('failed')); return true;
+}
+
 function create() {
   win = new BrowserWindow({
     width: 1240, height: 820, minWidth: 380, minHeight: 560, title: 'Blaise', backgroundColor: nativeTheme.shouldUseDarkColors ? '#1a1a1a' : '#ffffff', show: false, autoHideMenuBar: true,
@@ -49,7 +66,7 @@ function create() {
   }
   // Links elsewhere open in the browser, not inside Blaise.
   const outside = (url) => { if (/^https?:|^mailto:/.test(url)) shell.openExternal(url); };
-  win.webContents.setWindowOpenHandler(({ url }) => { outside(url); return { action: 'deny' }; });
+  win.webContents.setWindowOpenHandler(({ url }) => { if (!(ours(win.webContents.getURL()) && command(url))) outside(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!ours(url)) { e.preventDefault(); outside(url); } });
   // No connection and nothing kept yet: say so, with a way to try again.
   win.webContents.on('did-fail-load', (_e, code, _d, url, isMainFrame) => { if (isMainFrame && code !== -3 && ours(url)) win.loadFile(path.join(__dirname, 'offline.html'), { query: { to: url } }); });
