@@ -13,7 +13,11 @@ function Silent($file, $arguments) { $p = Start-Process $file -ArgumentList $arg
 function Quit { Get-Process 'Prep Hub' -ErrorAction SilentlyContinue | Stop-Process -Force; Start-Sleep 3 }
 function Gone { $u = (Entry).UninstallString; if ($u) { $exe = ($u -split '"')[1]; Start-Process $exe -ArgumentList '/currentuser','/S' -Wait; Start-Sleep 8 } }
 
-Invoke-WebRequest 'https://github.com/elbaronzy180-cloud/blaise-downloads/releases/download/prephub/PrepHub-Setup.exe' -OutFile old.exe
+# updating is checked against the published installer; if there is none to fetch, the new one must still be publishable
+$published = $true
+try { Invoke-WebRequest 'https://github.com/elbaronzy180-cloud/blaise-downloads/releases/download/prephub/PrepHub-Setup.exe' -OutFile old.exe }
+catch { $published = $false; Write-Host '::warning::There is no published installer to update from' }
+if ($published) {
 Check 'published version installs' ((Silent (Resolve-Path old.exe) '/S') -eq 0)
 Quit
 $before = (Entry).DisplayVersion
@@ -28,6 +32,7 @@ Check 'Start menu shortcut kept' (Test-Path $menu)
 Check 'update did not add start-with-Windows' (-not (Get-ItemProperty $run -ErrorAction SilentlyContinue).PrepHub)
 Gone
 Check 'uninstalls' (-not (Test-Path (Join-Path $where 'Prep Hub.exe')))
+}
 
 $shell = New-Object -ComObject WScript.Shell
 function Shot($n) { $b = [System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $bmp = New-Object System.Drawing.Bitmap $b.Width, $b.Height; $g = [System.Drawing.Graphics]::FromImage($bmp); $g.CopyFromScreen($b.Location, [System.Drawing.Point]::Empty, $b.Size); $bmp.Save("$shots\$n.png"); $g.Dispose(); $bmp.Dispose() }
