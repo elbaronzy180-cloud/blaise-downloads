@@ -87,7 +87,7 @@
       DeleteRegKey HKCU "${LINK_KEY}"
     ${EndIf}
     ${If} $WantStartup == "1"
-      WriteRegStr HKCU "${RUN_KEY}" "PrepHub" '"$appExe"'
+      WriteRegStr HKCU "${RUN_KEY}" "PrepHub" '"$appExe" --startup'
     ${Else}
       DeleteRegValue HKCU "${RUN_KEY}" "PrepHub"
     ${EndIf}

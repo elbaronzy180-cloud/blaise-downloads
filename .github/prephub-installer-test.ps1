@@ -46,6 +46,11 @@ Check 'app opens from the last page' ([bool](Get-Process 'Prep Hub' -ErrorAction
 Check 'no desktop shortcut when unticked' (-not (Test-Path $desktop))
 Check 'starts with Windows when ticked' ([bool](Get-ItemProperty $run -ErrorAction SilentlyContinue).PrepHub)
 Check 'app links registered' (Test-Path 'HKCU:\Software\Classes\nsmqprephub\shell\open\command')
+# closing the window must leave Prep Hub by the clock, so notifications keep arriving
+$w = Get-Process 'Prep Hub' | Where-Object { $_.MainWindowHandle -ne 0 } | Select-Object -First 1
+Check 'has a window to close' ([bool]$w)
+$null = $w.CloseMainWindow(); Start-Sleep 5; Shot '6-window-closed'
+Check 'still running after the window is closed' ([bool](Get-Process 'Prep Hub' -ErrorAction SilentlyContinue))
 Quit
 Gone
 Check 'uninstall removes the startup entry' (-not (Get-ItemProperty $run -ErrorAction SilentlyContinue).PrepHub)
