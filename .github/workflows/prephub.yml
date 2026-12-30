@@ -49,6 +49,8 @@ jobs:
           GH_REPO: ${{ github.repository }}
         run: |
           gh release view prephub >/dev/null 2>&1 || gh release create prephub --title "Prep Hub for Windows" --notes "Download PrepHub-Setup.exe" --latest=false --target "$GITHUB_SHA"
-          gh release upload prephub PrepHub-Setup.exe PrepHub-Setup.exe.blockmap --clobber
+          # GitHub sometimes answers with a server error half way through replacing a file, so try again
+          put() { for i in 1 2 3 4 5; do gh release upload prephub "$@" --clobber && return 0; sleep 20; done; return 1; }
+          put PrepHub-Setup.exe PrepHub-Setup.exe.blockmap
           # the update notes go last, so a PC never hears of a version before its installer is there
-          gh release upload prephub latest.yml --clobber
+          put latest.yml

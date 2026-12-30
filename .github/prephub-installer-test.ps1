@@ -25,7 +25,9 @@ $where = Split-Path (((Entry).UninstallString -split '"')[1])
 Remove-Item $desktop -ErrorAction SilentlyContinue   # the person removed their desktop shortcut
 Check 'silent update runs' ((Silent $new '/S','--updated') -eq 0)
 Quit
-Check "updated from $before to $((Entry).DisplayVersion)" ((Entry).DisplayVersion -ne $before)
+# compared with the version just built, so building the same release again can still pass
+$built = (Get-Content prephub/package.json -Raw | ConvertFrom-Json).version
+Check "updated from $before to $((Entry).DisplayVersion)" ((Entry).DisplayVersion -eq $built)
 Check 'stays in the same folder' (Test-Path (Join-Path $where 'Prep Hub.exe'))
 Check 'removed desktop shortcut stays removed' (-not (Test-Path $desktop))
 Check 'Start menu shortcut kept' (Test-Path $menu)
